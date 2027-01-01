@@ -2,234 +2,83 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'API 文档 — HiQ Cortex';
-const description =
-  'Cortex API 接入面，4 个协议——REST、MCP、AG-UI、A2A。每个协议的使用时机、最小调用示例，以及完整参考的去处。';
-
-const protocols = [
-  {
-    code: 'REST',
-    when:
-      '有一批物料需要匹配，要拿回经 DQI 评分的 LCA 数据集候选——不需要流式，不需要客户端配置。后端批处理 job、CBAM 申报范围梳理、BOM 筛选流水线：发一个 POST，解析 JSON 响应即可。',
-    detail:
-      'Cortex 在内部完成查询拆解、向量检索、字段校验。响应包含 datasets 数组，每条含 name、loc、src、ver、model、dqi、gwp（非受限数据集才有）以及 fit 评级（high / medium / low）。加 stream=true 改为 SSE 事件流返回。',
-    endpoint: 'POST https://x.hiqlcd.com/api/cortex/search',
-    example: `curl -s -X POST https://x.hiqlcd.com/api/cortex/search \\
-  -H "X-API-Key: sk_xxx" \\
-  -H "Content-Type: application/x-www-form-urlencoded" \\
-  -d 'message=stainless+steel+304&stream=false'`,
-  },
-  {
-    code: 'MCP',
-    when:
-      '你在使用 AI 编程助手——Cursor、Claude Desktop、Claude Code、Cline，或任何支持 Model Context Protocol 的客户端——并希望把 Cortex LCA 检索作为原生工具直接集成进去。',
-    detail:
-      'MCP 暴露 2 个工具：search_datasets（语义检索，返回 top-k 候选）和 lookup_datasets（按数据集 key 批量获取详情）。Claude Desktop、Cursor、Claude Code 使用同一份配置结构；仅文件路径不同。',
-    endpoint: 'POST https://x.hiqlcd.com/api/cortex/mcp  (Streamable HTTP, JSON-RPC over SSE)',
-    example: `// ~/.cursor/mcp.json  (或项目级 .cursor/mcp.json)
-{
-  "mcpServers": {
-    "cortex": {
-      "url": "https://x.hiqlcd.com/api/cortex/mcp",
-      "headers": {
-        "X-API-Key": "sk_xxx"
-      }
-    }
-  }
-}`,
-  },
-  {
-    code: 'AG-UI',
-    when:
-      '你在构建前端聊天界面，或对接支持 AG-UI 协议的 Agent 框架。一个 POST 返回 SSE 事件流：RUN_STARTED、TEXT_MESSAGE_CONTENT 增量、RUN_FINISHED。CORS 已开放，可以从浏览器直接调用。',
-    detail:
-      'thread_id 字段在多次调用之间保持会话连续性。用 @ag-ui/client 解析 SSE 流，无需自己实现事件状态机。',
-    endpoint: 'POST https://x.hiqlcd.com/api/cortex/agui',
-    example: `curl -sN -X POST https://x.hiqlcd.com/api/cortex/agui \\
-  -H "Content-Type: application/json" \\
-  -H "Accept: text/event-stream" \\
-  -H "X-API-Key: sk_xxx" \\
-  -d '{
-    "thread_id": "thread-001",
-    "run_id": "run-001",
-    "messages": [
-      {"id": "msg-1", "role": "user", "content": "Find datasets for polyethylene, GLO region"}
-    ],
-    "tools": [], "context": [], "state": {}
-  }'`,
-  },
-  {
-    code: 'A2A',
-    when:
-      '你的系统遵循 Google Agent-to-Agent 协议，需要把 Cortex Chat 注册为对等 Agent。先拉 agent card 做能力发现，实质性查询一律用 message:stream；仅不触发 LLM streaming 的短交互才可用 message:send。',
-    detail:
-      '响应为 SSE 流，每条是携带 TaskStatusUpdateEvent 和 TaskArtifactUpdateEvent 增量的 JSON-RPC 对象，直到 status.state 变为 completed。',
-    endpoint: '端点根前缀 · https://x.hiqlcd.com/api/cortex/a2a',
-    example: `# 发现 Agent 能力
-curl -s https://x.hiqlcd.com/api/cortex/a2a/agents/chat/.well-known/agent-card.json \\
-  -H "X-API-Key: sk_xxx"
-
-# 流式查询
-curl -sN -X POST https://x.hiqlcd.com/api/cortex/a2a/agents/chat/v1/message:stream \\
-  -H "Content-Type: application/json" \\
-  -H "Accept: text/event-stream" \\
-  -H "X-API-Key: sk_xxx" \\
-  -d '{
-    "jsonrpc": "2.0", "id": "req-1", "method": "message/stream",
-    "params": {
-      "message": {
-        "messageId": "msg-1", "contextId": "ctx-001", "role": "user",
-        "parts": [{"kind": "text", "text": "Carbon footprint data for polyethylene"}]
-      }
-    }
-  }'`,
-  },
-];
+const title = 'CLI 与集成 — HiQ Cortex';
+const description = '查背景数据、查已发布声明和审核本地 EPD 案卷各有对应的命令行工具。接入应用前，先核对 API 权限。';
 ---
 
 <BaseLayout title={title} description={description} locale="zh">
+  <header class="container-page py-14 md:py-20">
+    <p class="eyebrow mb-10 border-b border-rule pb-4">接入文档 · HiQ Cortex</p>
+    <h1 class="font-display max-w-[26ch]" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.15; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
+      CLI 与集成
+    </h1>
+    <p class="mt-8 max-w-2xl font-serif italic text-xl" style="color: var(--ink-mute);">{description}</p>
+  </header>
 
-  <!-- Hero -->
-  <section class="relative">
-    <div class="container-page pt-14 md:pt-20 pb-14">
-      <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">参考 · API 文档</p>
-        <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
-      </div>
-      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.15; letter-spacing: -0.01em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">
-        Cortex API 接入面，4 个协议。
-      </h1>
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.15rem; line-height: 1.75; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        本页讲：选哪个协议、第一个调用怎么发。完整参考在
-        <a href="https://docs.x.hiq.earth" style="color: var(--shell);">docs.x.hiq.earth</a>。
-      </p>
-    </div>
-  </section>
+  <div class="container-page pb-14">
+    <table class="w-full max-w-4xl text-left">
+      <thead class="eyebrow">
+        <tr><th scope="col" class="pb-3">任务</th><th scope="col" class="pb-3">工具</th></tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">查 LCA 背景数据</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#environmental-data">environmental-data</a></td>
+        </tr>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">查已发布的 EPD</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#epd-data">epd-data</a></td>
+        </tr>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">审核本地 EPD 案卷</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#cortex-epd">cortex-epd</a></td>
+        </tr>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">接入已有工具</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#api">REST / AG-UI / A2A</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <!-- §I Authentication -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-14 md:py-16">
-      <SectionMark kicker="认证" numeral="I" title="一个 header。两条限制。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.02rem; line-height: 1.8; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        <p>
-          API 密钥目前不支持自助开通。发邮件到 <a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a>，说明使用场景和所需协议；HiQ-AI 配置密钥并提供账户控制台链接。
-        </p>
-        <p>拿到密钥后，所有 Cortex 端点统一使用同一个 header：</p>
-        <pre class="font-mono" style="background: var(--paper); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 0.85rem; overflow-x: auto;"><code>X-API-Key: sk_xxx</code></pre>
-        <p>
-          MCP 端点同时接受 <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">Authorization: Bearer sk_xxx</code>。
-          不要在请求体或 URL query string 里传密钥——凡是进了日志或浏览器历史的凭据必须重置。
-        </p>
-      </div>
-
-      <div class="mt-8 max-w-3xl overflow-hidden border border-rule" style="background: var(--paper);">
-        <table class="w-full" style="border-collapse: collapse;">
-          <thead>
-            <tr style="background: var(--paper-rim);">
-              <th class="eyebrow text-left p-4 border-b border-rule">协议</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Per-key</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Per-IP</th>
-            </tr>
-          </thead>
-          <tbody class="font-mono" style="font-size: 0.85rem;">
-            <tr>
-              <td class="p-4 border-b border-rule" style="color: var(--ink);">REST / AG-UI / A2A</td>
-              <td class="p-4 border-b border-rule" style="color: var(--ink);">300 req/min</td>
-              <td class="p-4 border-b border-rule" style="color: var(--ink);">500 req/min</td>
-            </tr>
-            <tr>
-              <td class="p-4" style="color: var(--ink);">MCP</td>
-              <td class="p-4" style="color: var(--ink-mute);">—</td>
-              <td class="p-4" style="color: var(--ink);">100 req/min</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="mt-6 max-w-3xl font-serif" style="font-size: 1rem; line-height: 1.8; font-variation-settings: 'opsz' 18; color: var(--ink-mute);">
-        超过任一限额返回 <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">429 Too Many Requests</code>。
-        每把密钥在账户层级设有月度 LLM 成本上限。
-        <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">401</code>：密钥缺失、无效或已吊销。
-        <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">403</code>：当前订阅不覆盖所请求的数据源。
-      </p>
-    </div>
-  </section>
-
-  <!-- §III Four protocols -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="4 个协议" numeral="II" title="各取所需。" />
-
-      <div class="mt-12 space-y-14">
-        {protocols.map((p) => (
-          <article>
-            <div class="grid gap-6 md:grid-cols-[10rem_minmax(0,_1fr)] md:gap-10">
-              <div>
-                <p class="font-mono" style="font-size: 1.05rem; letter-spacing: 0.03em; color: var(--shell);">{p.code}</p>
-                <p class="mt-2 font-mono" style="font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-faint); line-height: 1.5;">{p.endpoint}</p>
-              </div>
-              <div class="space-y-4">
-                <div>
-                  <span class="eyebrow" style="color: var(--shell);">使用时机</span>
-                  <p class="mt-2 font-serif" style="line-height: 1.8; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 1rem;">{p.when}</p>
-                </div>
-                <p class="font-serif" style="line-height: 1.8; font-variation-settings: 'opsz' 18; color: var(--ink-mute); font-size: 0.96rem;">{p.detail}</p>
-                <pre class="font-mono" style="background: var(--paper-rim); border: 1px solid var(--rule); padding: 0.95rem 1.1rem; font-size: 0.78rem; line-height: 1.5; overflow-x: auto; color: var(--ink);"><code>{p.example}</code></pre>
-                <p class="mt-2">
-                  <a href="https://docs.x.hiq.earth" class="smallcaps" style="color: var(--shell); text-decoration: none;">完整 {p.code} 参考 →</a>
-                </p>
-              </div>
-            </div>
-          </article>
-        ))}
+  <section id="environmental-data" class="border-t border-rule scroll-mt-20" style="background: var(--paper-rim);">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="I" kicker="environmental-data" title="查 LCA 背景数据" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>使用 <code>environmental-data</code> 前，先登录并选择持有数据许可的组织。检索时写明材料、生产路线、地区和年份。</p>
+        <p>有候选记录时，逐条对照来源、版本、单位和系统模型。能查到记录名称，未必有权查看 GWP100 数值。查看数值和导出数据分别授权。</p>
       </div>
     </div>
   </section>
 
-  <!-- §IV Common patterns -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-16 md:py-20">
-      <SectionMark kicker="常见用法" numeral="III" title="按数据源和系统模型过滤。" />
-      <div class="max-w-3xl space-y-4 font-serif" style="font-size: 1.02rem; line-height: 1.8; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        <p>
-          在 REST 请求体中以 JSON 字符串形式传递
-          <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">session_state</code>，
-          可以缩小检索范围。
-        </p>
-        <ul class="space-y-2 list-disc pl-6 marker:text-[var(--ink-faint)]">
-          <li>
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">session_state.sources</code> 接受
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">"HiQLCD"</code>、
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">"Ecoinvent:3.12.0"</code>，
-            或管道符分隔的多个值（<code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">"HiQLCD:1.4.0|Ecoinvent:3.12.0"</code>）。
-          </li>
-          <li>
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">session_state.system_model</code> 接受
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">cut_off</code>、
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">apos</code> 或
-            <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">consequential</code>。
-          </li>
-        </ul>
-        <p>
-          两个字段默认为空（不应用过滤）。MCP 的
-          <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">search_datasets</code>
-          工具将 <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">sources</code>
-          作为直接参数暴露。
-        </p>
+  <section id="epd-data" class="border-t border-rule scroll-mt-20">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="II" kicker="epd-data" title="查已发布的 EPD" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>用 <code>epd-data</code> 查已发布的环境产品声明（EPD）。公开检索可直接使用，涉及身份核验的操作需另行登录。</p>
+        <p>先核对声明中的产品名称、声明编号和有效期。要查声明里的数字与 LCA 报告是否一致，<a class="underline underline-offset-4" href="#cortex-epd">转到案卷审核</a>。</p>
       </div>
     </div>
   </section>
 
-  <!-- §V Get an API key -->
-  <section class="border-t border-rule">
-    <div class="container-page py-16 md:py-20">
-      <SectionMark kicker="支持" numeral="IV" title="出问题怎么办。" />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.8; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        认证报错、限流疑问、数据集覆盖范围——请在{' '}
-        <a href="https://github.com/HiQ-AI/cortex-desktop/issues" style="color: var(--shell);">GitHub Issues</a>{' '}
-        提 Issue。账户、计费、申请新密钥相关，邮件至{' '}
-        <a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a>。
-      </p>
+  <section id="cortex-epd" class="border-t border-rule scroll-mt-20" style="background: var(--paper-rim);">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="III" kicker="cortex-epd" title="审核本地 EPD 案卷" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>用 <code>cortex-epd</code> 在本机建案卷，归集声明、LCA 报告和底表。逐项核对问题与原文证据，收到补件后复核，记录核查人的决定。</p>
+        <p>原件由本机管理。模型分析时可能处理摘录或页面内容。</p>
+        <p>如需生成 Mod 101 格式的 Word 核查报告，须为 <code>icmq-mod101</code> 配置获授权的 DOCX 模板。适用的产品种类规则和最终结论由核查人确定。CLI 不签发 EPD，也不重算模型。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" class="border-t border-rule scroll-mt-20">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="IV" kicker="API" title="接入已有工具" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>通过 REST 调用服务，通过 AG-UI 接入 Chat，Agent 之间用 A2A 通信。接入前先核对组织已开通的接口、密钥权限和网关开放范围。</p>
+        <p><code>/api/cortex/mcp</code> 和 <code>/api/deck/mcp</code> 已于 2026-11-25 发布退役通知，不再推荐接入。新接入的数据查询优先用上面的两个数据 CLI。该通知不涉及独立的 LCIA MCP 服务。</p>
+      </div>
     </div>
   </section>
 </BaseLayout>
