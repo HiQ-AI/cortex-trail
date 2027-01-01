@@ -4,12 +4,13 @@ const { locale = 'en', product } = Astro.props;
 const base = locale === 'zh' ? '/zh/guides' : '/guides';
 ---
 <nav class="guide-product-switch" aria-label={locale === 'zh' ? '选择产品指南' : 'Product guides'}>
-  <a href={`${base}/`} aria-current={product === 'chat' ? 'page' : undefined}>Chat</a>
-  <a href={`${base}/cowork/`} aria-current={product === 'cowork' ? 'page' : undefined}>Cowork</a>
+  <a href={`${base}/`} aria-current={product === 'chat' ? 'location' : undefined}>{locale === 'zh' ? 'Chat 主指南' : 'Chat guides'}</a>
+  <a href={`${base}/cowork/`} aria-current={product === 'cowork' ? 'location' : undefined}>{locale === 'zh' ? '桌面端归档说明' : 'Desktop archive'}</a>
 </nav>
 <style>
-.guide-product-switch { display: flex; gap: 4px; padding: 4px; width: fit-content; background: var(--paper-rim); border: 1px solid var(--rule); border-radius: 8px; }
-a { padding: 8px 24px; border-radius: 5px; text-decoration: none; color: var(--ink-mute); font-size: 14px; }
-a[aria-current] { background: var(--paper); color: var(--shell); box-shadow: 0 1px 3px #00000012; }
+.guide-product-switch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+a { color: var(--ink-mute); font-size: 14px; text-decoration: none; }
+a:first-child { color: var(--shell); font-size: 16px; font-weight: 500; }
+a[aria-current], a:hover { text-decoration: underline; text-underline-offset: 4px; }
 a:focus-visible { outline: 2px solid var(--shell); outline-offset: 2px; }
 </style>

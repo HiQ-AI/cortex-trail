@@ -44,17 +44,6 @@ const sections = [...grouped.entries()]
         active: d.id === doc.id,
       })),
   }));
-
-if (product === 'cowork') sections.push({
-  title: '场景',
-  items: [
-    { href: '/zh/solutions/bom-matching', label: 'BOM 匹配', active: false },
-    { href: '/zh/solutions/product-carbon-footprint', label: '产品碳足迹', active: false },
-    { href: '/zh/solutions/lca-dataset-authoring', label: '数据集创作', active: false },
-    { href: '/zh/solutions/ilcd-validation', label: 'ILCD 校验', active: false },
-    { href: '/zh/solutions/epd-audit', label: 'EPD 审计', active: false },
-  ],
-});
 ---
 
 <GuidesShell
@@ -63,8 +52,8 @@ if (product === 'cowork') sections.push({
   title={doc.data.title}
   description={doc.data.description}
   sections={sections}
-  guidesHref="/zh/guides"
-  guidesLabel="使用指南"
+  guidesHref={product === 'cowork' ? '/zh/guides/cowork/' : '/zh/guides/'}
+  guidesLabel={product === 'cowork' ? 'Cowork 桌面端归档' : 'Chat 使用指南'}
 >
   <Content />
 </GuidesShell>
