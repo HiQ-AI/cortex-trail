@@ -76,7 +76,7 @@ export function organizationLd() {
     email: SITE.email,
     logo: `${SITE.url}/og-default.png`,
     description:
-      'HiQ Cortex is an LCA workbench built specifically for life-cycle assessment: authoritative databases, direct integration with professional LCA software (openLCA, brightway, 积木LCA), and a full reasoning chain at every step.',
+      'HiQ Cortex is an LCA workbench by HiQ-AI. Compare background datasets in Cortex Chat, check reports with digital experts, or connect your tools through the CLI and authorized APIs.',
     sameAs: [SITE.parentUrl],
   };
 }

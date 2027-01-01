@@ -2,159 +2,100 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
-import DownloadButtons from '@/components/DownloadButtons.astro';
 import { organizationLd, websiteLd } from '@/lib/seo';
 
-const title = 'HiQ Cortex — An LCA workbench you can defend, line by line.';
-const description =
-  'Unlike general AI, Cortex is built specifically for LCA: authoritative databases, direct integration with professional LCA software, full reasoning chain at every step.';
-
-const jsonLd = [organizationLd(), websiteLd()];
-
-// Two products — body trimmed for landing-page weight
-const products = [
+const title = 'HiQ Cortex — An LCA workbench for background data and report review';
+const description = 'Compare background datasets in Cortex Chat, trace report discrepancies to source documents with Elena Shen, or connect your tools through the CLI and authorized APIs.';
+const paths = [
   {
-    name: 'Cortex Chat',
-    label: 'CORTEX CHAT · WEB',
-    body:
-      'Ask in Chinese or English. Cortex asks one clarifying question first: alloy grade, region, time window. Then it queries the LCA databases scoped to that case, and returns ranked candidates with sources. No averaging, no single number.',
-    primary: { href: '/chat', label: 'Open Cortex Chat' },
-    secondary: { href: '/product/chat', label: 'Product overview' },
+    label: 'Cortex Chat',
+    title: 'Find background data',
+    body: 'Start with a row from your bill of materials. Compare candidate datasets by region, process and unit. When your supplier confirms the alloy grade, return to the conversation in your project to narrow the search.',
+    href: '/product/chat',
+    action: 'Explore Cortex Chat',
   },
   {
-    name: 'Cortex Cowork',
-    label: 'CORTEX COWORK · DESKTOP',
-    body:
-      'Runs on your machine. Reads your project files, runs the calculation in your engine — openLCA, brightway, or 积木LCA — writes each substitution decision into a versioned log inside the project. The log persists with the project, walkable on review.',
-    secondary: { href: '/product/cowork', label: 'Product overview' },
-    download: true,
+    label: 'Digital Experts',
+    title: 'Check a report',
+    body: 'Elena Shen reviews reports for authorized users. Ask where a figure in a declaration differs from the supporting report, then follow up with revised evidence. Snail, the LCA data and BOM expert, is coming soon.',
+    href: '/product/experts',
+    action: 'View experts',
   },
-];
-
-const scenarios = [
-  { href: '/solutions/bom-matching', label: 'BOM matching' },
-  { href: '/solutions/product-carbon-footprint', label: 'Product carbon footprint' },
-  { href: '/solutions/lca-dataset-authoring', label: 'Dataset authoring' },
-  { href: '/solutions/ilcd-validation', label: 'ILCD validation' },
-  { href: '/solutions/epd-audit', label: 'EPD audit' },
+  {
+    label: 'CLI & Integrations',
+    title: 'Connect your tools',
+    body: 'Use separate command-line tools to look up background data, search published environmental product declarations (EPDs) or review a local EPD dossier. For an application integration, check which APIs your organization has access to.',
+    href: '/docs',
+    action: 'Choose a CLI',
+  },
 ];
 ---
 
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
-
-  <!-- ═══ Hero ═══ -->
-  <section class="relative overflow-hidden">
-    <div class="container-page pt-14 md:pt-20 pb-24 md:pb-32">
-
-      <div class="rise rise-1 mb-10 border-b border-rule pb-4">
-        <p class="eyebrow">HiQ Cortex · An LCA workbench</p>
-      </div>
-
-      <div class="relative">
-        <h1 class="rise rise-2 font-display" style="font-size: clamp(3rem, 9vw, 7rem); line-height: 1.02; letter-spacing: -0.03em; font-variation-settings: 'SOFT' 30, 'opsz' 144; font-weight: 400;">
-          An <em style="color: var(--shell); font-style: italic; font-variation-settings: 'SOFT' 80, 'opsz' 144;">LCA workbench</em><br/>
-          you can defend,<br/>
-          <span style="color: var(--ink-faint);">line by line.</span>
-        </h1>
-
-        <p class="rise rise-3 mt-12 max-w-3xl font-serif italic" style="font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.55; font-variation-settings: 'opsz' 24; color: var(--ink);">
-          Unlike general AI, Cortex is built specifically for LCA: authoritative databases, direct integration with professional LCA software, full reasoning chain at every step.
-        </p>
-
-        <div class="rise rise-5 mt-14 flex flex-wrap items-center gap-4">
-          <a href="/chat" class="ticket">Try Cortex Chat <span aria-hidden="true">→</span></a>
-          <a href="/product/chat" class="ticket-ghost">See how it works</a>
-        </div>
-      </div>
+<BaseLayout title={title} description={description} jsonLd={[organizationLd(), websiteLd()]}>
+  <section class="container-page py-14 md:py-20">
+    <p class="rise rise-1 eyebrow mb-8 border-b border-rule pb-4">HiQ Cortex · HiQ-AI</p>
+    <h1 class="rise rise-2 font-display" style="font-size: clamp(2.35rem, 7vw, 6rem); line-height: 1.1; letter-spacing: -0.03em; font-variation-settings: 'SOFT' 30, 'opsz' 144;">
+      An <em style="color: var(--shell);">LCA workbench</em><br />for data and report review.
+    </h1>
+    <p class="rise rise-3 mt-8 max-w-3xl font-serif italic" style="font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.55;">
+      Compare background datasets for a material in Cortex Chat. Ask a digital expert to trace a figure in your report back to the source table.
+    </p>
+    <div class="rise rise-5 mt-8 flex flex-wrap items-center gap-4">
+      <a href="/chat" class="ticket">Open Chat <span aria-hidden="true">→</span></a>
+      <a href="/product/experts" class="ticket-ghost">View experts</a>
     </div>
   </section>
 
-  <!-- ═══ Data work stat ═══ -->
   <section class="border-t border-rule">
-    <div class="container-page py-12 md:py-14">
-      <p class="max-w-3xl font-serif italic" style="font-size: clamp(1.12rem, 1.7vw, 1.35rem); line-height: 1.65; font-variation-settings: 'opsz' 24; color: var(--ink);">
-        60–70% of every LCA project is data work — collecting, processing, matching supplier data to authoritative datasets. HiQ-AI built Cortex for exactly that.
-      </p>
-    </div>
-  </section>
-
-  <!-- ═══ Two products ═══ -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="One engine, two surfaces" numeral="I" title="Chat answers questions. Cowork runs workflows." />
-
-      <div class="mt-14 grid gap-px overflow-hidden border border-rule md:grid-cols-2" style="background: var(--rule);">
-        {products.map((p) => (
-          <article class="p-10 md:p-12 flex flex-col gap-5" style="background: var(--paper);">
-            <p class="eyebrow" style="color: var(--shell);">{p.label}</p>
-            <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 60; font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1.05; letter-spacing: -0.02em;">{p.name}</h3>
-            <p class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 1.02rem;">{p.body}</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4 pt-4">
-              {p.download
-                ? <DownloadButtons locale="en" />
-                : <a href={p.primary.href} class="ticket">{p.primary.label} <span aria-hidden="true">→</span></a>}
-              <a href={p.secondary.href} class="smallcaps" style="text-decoration: none; color: var(--ink-mute);">{p.secondary.label} →</a>
-            </div>
+    <div class="container-page py-16">
+      <SectionMark kicker="Three ways in" numeral="I" title="Start with the task at hand." />
+      <div class="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-3">
+        {paths.map((path) => (
+          <article class="flex flex-col p-6 lg:p-8" style="background: var(--paper);">
+            <p class="eyebrow">{path.label}</p>
+            <h3 class="mt-4 font-display text-2xl">{path.title}</h3>
+            <p class="mt-4 mb-6 grow font-serif leading-relaxed" style="color: var(--ink-mute);">{path.body}</p>
+            <a class="smallcaps self-start" href={path.href}>{path.action} <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
-
-      <p class="mt-10 max-w-3xl font-serif" style="font-size: 0.98rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink-mute);">
-        Also: <strong style="font-weight: 500; color: var(--shell);">Cortex Dispatch</strong> — hand a task from your phone, watch Cowork run it on your desktop.
-      </p>
     </div>
   </section>
 
-  <!-- ═══ Scenarios ═══ -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="What it's for" numeral="II" title="Real LCA jobs, start to finish." />
-      <div class="mt-12 grid gap-px overflow-hidden border border-rule sm:grid-cols-2 lg:grid-cols-3" style="background: var(--rule);">
-        {scenarios.map((s) => (
-          <a href={s.href} class="flex items-center justify-between p-6 transition-colors hover:bg-[var(--paper-rim)]" style="background: var(--paper); text-decoration: none;">
-            <span class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 28; font-size: 1.05rem; color: var(--ink);">{s.label}</span>
-            <span class="smallcaps" aria-hidden="true" style="color: var(--shell);">→</span>
-          </a>
-        ))}
-        <a href="/guides" class="flex items-center justify-between p-6 transition-colors hover:brightness-95" style="background: var(--paper-rim); text-decoration: none;">
-          <span class="smallcaps" style="color: var(--ink-mute);">All guides &amp; scenarios</span>
-          <span class="smallcaps" aria-hidden="true" style="color: var(--shell);">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ Trust band ═══ -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page flex flex-wrap items-center justify-between gap-4 py-10">
-      <p class="max-w-2xl font-serif" style="font-size: 0.98rem; line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink-mute);">
-        Outputs align with ISO 14067, EN 15804, the GHG Protocol, and CBAM. Your data stays on your machine.
-      </p>
-      <div class="flex gap-6">
-        <a href="/standards" class="smallcaps" style="color: var(--shell); text-decoration: none;">Standards →</a>
-        <a href="/security" class="smallcaps" style="color: var(--shell); text-decoration: none;">Security →</a>
+    <div class="container-page grid gap-10 py-16 md:grid-cols-2">
+      <SectionMark kicker="Illustrative EPD review" numeral="II" title="The declaration and the workbook disagree." />
+      <div class="space-y-5 font-serif text-lg">
+        <p>A flooring EPD reports results per square metre. The calculation workbook lists results per kilogram. Before comparing the figures, you need the mass of a square metre of flooring.</p>
+        <p>With access to Elena Shen, submit the PDF and XLSX files and ask which table supports the conversion. If the mass per square metre is missing, request the product specification and ask Elena to check the figures again.</p>
+        <a href="/solutions/epd-audit" class="smallcaps">See EPD review →</a>
       </div>
     </div>
   </section>
 
-  <!-- ═══ Closing ═══ -->
+  <section class="container-page py-16">
+    <SectionMark kicker="Access and standards" numeral="III" title="What can you check?" />
+    <div class="mt-8 grid gap-8 font-serif text-lg md:grid-cols-2">
+      <p>The Chat catalog lists 19 sources: 8 commercial and 11 public. Finding a record does not grant access to restricted values. Export rights are separate. <a href="/guides/database-licensing">Read licensing rules →</a></p>
+      <p>Elena can flag gaps in the evidence. The verifier decides which standards and product category rules apply, whether a discrepancy matters and what conclusion to draw. <a href="/standards">See standards →</a></p>
+    </div>
+  </section>
+
   <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <Asterism class="mb-10" />
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.02; letter-spacing: -0.02em;">
-        Start with one question.
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.12rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        You don't need everything in hand. A material name, a process question, a factor you're uncertain about — any of these is a starting point. Cortex shows the reasoning.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/chat" class="ticket">Try Cortex Chat <span aria-hidden="true">→</span></a>
-        <a href="/pricing" class="ticket-ghost">See pricing</a>
-      </div>
-      <p class="mt-6 font-mono" style="font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-faint);">
-        <a href="mailto:info@hiqlcd.com" style="color: var(--ink-faint); text-decoration: none;">info@hiqlcd.com</a>
-      </p>
+    <div class="container-prose py-16">
+      <SectionMark kicker="HiQ-AI" numeral="IV" title="Why a snail?" />
+      <p class="mt-8 font-serif text-xl leading-relaxed">A snail leaves a trail you can follow back. We chose it for the colleague who opens your study months later. Next to a proxy dataset, a note as short as “same alloy, different country” tells them where to look when the supplier sends better data.</p>
+      <a href="/about" class="smallcaps mt-6 inline-block">Read about HiQ-AI →</a>
     </div>
   </section>
 
+  <section class="container-prose text-center">
+    <Asterism class="mb-10" />
+    <h2 class="font-display text-display-md">Try one material first.</h2>
+    <p class="mx-auto mt-6 max-w-xl font-serif text-lg italic">Sign in to Chat with a material name and its place of production in mind. The Free plan covers 10 tasks a week, including at most one task with files.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="/guides" class="ticket">Read the guides →</a>
+      <a href="/pricing" class="ticket-ghost">Compare plans</a>
+    </div>
+  </section>
 </BaseLayout>
