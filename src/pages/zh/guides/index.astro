@@ -4,9 +4,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import GuideProductSwitch from '@/components/GuideProductSwitch.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = '指南 — HiQ Cortex';
-const description = '从第一次查询到一份完整计算，端到端地学会用 Cortex，外加可以「看着它跑」的实战场景。';
-
 const SECTION_ORDER = ['从这里开始', '工作流'];
 const rank = (n: string) => {
   const i = SECTION_ORDER.indexOf(n);
@@ -19,19 +16,14 @@ const docs = (await getCollection('docs', ({ id, data }) => data.locale === 'zh'
 );
 const slugOf = (id: string) => id.replace(/-zh$/, '');
 
-const practitioner = [
-  { href: '/zh/solutions/bom-matching', label: 'BOM 匹配', blurb: 'BOM 进，匹配好的 xlsx 出——每个数据集格都是链接，每个缺口都标出来。' },
-  { href: '/zh/solutions/product-carbon-footprint', label: '产品碳足迹', blurb: '在 openLCA 里从 BOM 跑到 LCIA 结果，每一个建模决策都记录在案。' },
-  { href: '/zh/solutions/lca-dataset-authoring', label: '数据集创作', blurb: '构建一份 ILCD 规整、溯源可循的数据集。' },
-  { href: '/zh/solutions/ilcd-validation', label: 'ILCD 校验', blurb: '数据集送审之前，先对着格式查一遍。' },
-  { href: '/zh/product/cowork#computer-use', label: 'Computer Use（macOS）', blurb: '没有 API、没有插件？Cortex 直接驱动桌面工具的图形界面。' },
-];
-const operator = [
-  { href: '/zh/solutions/epd-audit', label: 'EPD 审计', blurb: 'EPD 注册之前，逐条对着条款核一遍。' },
-];
+const archive = product === 'cowork';
+const title = archive ? 'Cowork 桌面端归档' : 'Chat 使用指南';
+const description = archive
+  ? 'Cowork 于 2026 年 9 月停售，桌面版自 2026 年 12 月 21 日起暂停更新。以下说明供存量用户查阅。'
+  : '检索和比较 LCA 背景数据，核对许可，按项目整理会话并分享快照。';
 ---
 
-<BaseLayout title={title} description={description} locale="zh">
+<BaseLayout title={`${title} — HiQ Cortex`} description={description} locale="zh">
   <section class="relative">
     <div class="container-page pt-6 md:pt-8 pb-8 md:pb-10">
       <div class="mb-6 flex items-center justify-between gap-4 border-b border-rule pb-4">
@@ -39,17 +31,17 @@ const operator = [
         <p class="running-footer hidden whitespace-nowrap sm:block">{new Date().toISOString().slice(0, 10)}</p>
       </div>
       <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
-        {product === 'chat' ? 'Chat 使用指南' : 'Cowork 使用指南'}
+        {title}
       </h1>
       <p class="mt-5 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        {product === 'chat' ? '从查询数据开始，了解数据源、权限、资料设置和会话分享。' : '先打好基础，再跟着一个场景走完全程——你真正会跑的那种活，一步一步演示。'}
+        {description}
       </p>
     </div>
   </section>
 
   <section class="border-t border-rule">
     <div class="container-page py-8 md:py-12">
-      <SectionMark kicker="从这里开始" numeral="I" title="基础，按顺序。" />
+      <SectionMark kicker={archive ? '归档' : 'Chat'} numeral="I" title={archive ? '已安装版本说明' : '从查询到分享'} />
       <div class="grid gap-px overflow-hidden border border-rule sm:grid-cols-2 lg:grid-cols-3" style="background: var(--rule);">
         {docs.map((d) => (
           <a href={`/zh/guides/${slugOf(d.id)}`} class="block p-7" style="background: var(--paper); text-decoration: none;">
@@ -62,35 +54,13 @@ const operator = [
     </div>
   </section>
 
-  {product === 'cowork' && (
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="场景" numeral="II" title="看一整个活跑下来。" />
-      <p class="mb-10 max-w-2xl font-serif" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        每个场景都是一个从头到尾的真实 LCA 任务——输入、Cortex 会暂停确认的决策，以及它产出的交付物。
-      </p>
-      <p class="eyebrow mb-4" style="color: var(--shell);">面向从业者</p>
-      <div class="grid gap-px overflow-hidden border border-rule sm:grid-cols-2 lg:grid-cols-3" style="background: var(--rule);">
-        {practitioner.map((s) => (
-          <a href={s.href} class="block p-7" style="background: var(--paper); text-decoration: none;">
-            <div class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 30; font-size: 1.2rem; line-height: 1.15; color: var(--ink);">{s.label}</div>
-            <p class="mt-3 font-serif" style="font-size: 0.95rem; line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink-mute);">{s.blurb}</p>
-            <span class="mt-4 inline-block smallcaps" style="color: var(--shell);">打开 →</span>
-          </a>
-        ))}
+  {!archive && (
+    <section class="border-t border-rule" style="background: var(--paper-rim);">
+      <div class="container-page py-8 md:py-12">
+        <SectionMark kicker="其他入口" numeral="II" title="核对报告或使用命令行" />
+        <p class="font-serif mb-4">登录后打开<a href="/chat?view=experts">数字专家</a>，查看个人或组织已授权的专家。要核对报告，选择<a href="/chat?expert=shenqingyan">沈清言</a>。</p>
+        <p class="font-serif">用 <a href="/zh/docs#environmental-data">environmental-data</a> 查背景数据，用 <a href="/zh/docs#epd-data">epd-data</a> 查已发布的声明。要在本机预审 EPD 案卷，见 <a href="/zh/docs#cortex-epd">cortex-epd</a>。</p>
       </div>
-
-      <p class="eyebrow mb-4 mt-12" style="color: var(--shell);">面向计划运营方</p>
-      <div class="grid gap-px overflow-hidden border border-rule sm:grid-cols-2 lg:grid-cols-3" style="background: var(--rule);">
-        {operator.map((s) => (
-          <a href={s.href} class="block p-7" style="background: var(--paper); text-decoration: none;">
-            <div class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 30; font-size: 1.2rem; line-height: 1.15; color: var(--ink);">{s.label}</div>
-            <p class="mt-3 font-serif" style="font-size: 0.95rem; line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink-mute);">{s.blurb}</p>
-            <span class="mt-4 inline-block smallcaps" style="color: var(--shell);">打开 →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
   )}
 </BaseLayout>

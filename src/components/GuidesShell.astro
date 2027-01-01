@@ -20,7 +20,7 @@ interface Props {
 const { product = 'chat', locale = 'en', title, description, sections, guidesHref, guidesLabel } = Astro.props;
 ---
 
-<BaseLayout title={`${title} — HiQ Cortex`} description={description ?? title} locale={locale}>
+<BaseLayout title={`${title} — ${guidesLabel} — HiQ Cortex`} description={description ?? title} locale={locale}>
   <div class="container-page pt-6 md:pt-10 pb-24">
     <div class="mb-5 md:mb-8 flex items-baseline justify-between border-b border-rule pb-4">
       <p class="eyebrow"><a href={guidesHref} style="text-decoration: none; color: var(--ink-mute);">{guidesLabel}</a></p>
@@ -58,6 +58,12 @@ const { product = 'chat', locale = 'en', title, description, sections, guidesHre
       </aside>
 
       <article>
+        {product === 'cowork' && (
+          <p class="mb-6 border-l-2 border-shell p-4 text-sm" style="background: var(--paper-rim);">
+            {locale === 'zh' ? '存量用户归档。Cowork 于 2026 年 9 月停售，桌面版自 2026 年 12 月 21 日起暂停更新。功能以已安装版本和组件为准。' : 'Archive for existing users. Cowork sales ended in September 2026. Desktop updates paused on 21 December 2026. Features depend on the installed version and components.'}
+            {' '}<a href={locale === 'zh' ? '/zh/product/cowork' : '/product/cowork'}>{locale === 'zh' ? '查看桌面版说明' : 'Read the desktop notice'}</a>
+          </p>
+        )}
         <h1 class="font-display" style="font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.06; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
           {title}
         </h1>
