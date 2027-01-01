@@ -1,215 +1,69 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'Cortex Chat — HiQ Cortex';
-const description =
-  'LCA data retrieval, in a conversation. Ask in Chinese or English. Cortex asks one question before searching, returns ranked candidates from fourteen databases — source labeled, every assumption surfaced.';
-
-const compare = [
-  ['Where it runs',         'Browser (cloud)',                                                     'Desktop app (local)'],
-  ['File access',           'Upload per session',                                                  'Reads and writes your project folder'],
-  ['Conversation history',  'Cloud-synced; active conversation window retained; preferences persist permanently',          'Local only'],
-  ['Local tool execution',  'Not available',                                                       'Python, shell, custom MCP tools'],
-  ['Skills system',         'Core search skills',                                                  'Full skills marketplace + custom skills'],
-  ['Decision log',          'Extracted user memories',                                             'Append-only progress.md, timestamped per decision'],
-  ['Best for',              'Single-session lookups: a material, a BOM, a methodology question',  'Projects spanning days: audit trails, multi-session memory, structured exports'],
-  ['Best analogy',          '"Wolfram Alpha for LCI data"',                                        '"An LCA junior consultant who works on your machine 24/7"'],
-];
+const title = 'Cortex Chat for LCA background data — HiQ Cortex';
+const description = 'Compare LCA datasets by source, version and system model in Cortex Chat. Check access to individual fields and return to the conversation in your project.';
 ---
 
 <BaseLayout title={title} description={description}>
-
-  <!-- Hero -->
-  <section class="relative">
-    <div class="container-page pt-14 md:pt-20 pb-14">
-      <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">Product · Cortex Chat</p>
-        <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
-      </div>
-      <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 20ch;">
-        LCA data retrieval, <em style="color: var(--shell); font-style: italic; font-variation-settings: 'SOFT' 80;">in a conversation</em>.
-      </h1>
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Ask in Chinese or English. Cortex asks one question before searching. Returns ranked candidates from fourteen databases — source labeled, data quality scored, every assumption surfaced.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a href="/chat" class="ticket">Open Cortex Chat <span aria-hidden="true">→</span></a>
-        <a href="/solutions/bom-matching" class="ticket-ghost">See how BOM matching works</a>
-      </div>
+  <section class="container-page pt-14 md:pt-20 pb-14">
+    <p class="eyebrow mb-10 border-b border-rule pb-4">Product · Cortex Chat</p>
+    <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">Find background data for your LCA.</h1>
+    <p class="mt-8 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; color: var(--ink-mute);">Describe a material in English or Chinese. Cortex Chat can compare candidate datasets by region, production route and system model.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="https://cortex.hiq.earth/chat" class="ticket">Open Chat internationally</a>
+      <a href="https://cortex.hiqlcd.com/chat" class="ticket-ghost">Open Chat in China</a>
     </div>
   </section>
 
-  <!-- §I Bilingual retrieval -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Bilingual retrieval" numeral="I" title="Chinese factory names, resolved before searching." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Chinese manufacturing BOMs arrive with terms that have no direct equivalent in Ecoinvent: "背钩" (a watch case component), "IGBT模块", "502胶水". These are translation problems — previous tools left them to the practitioner. Cortex carries thousands of curated material-to-dataset mappings, built over years of LCA practitioner decisions. "IGBT模块" resolves to <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">market for insulated gate bipolar transistor, electric vehicle application</code> in Ecoinvent 3.12. "502胶水" maps to polyurethane adhesive — a documented proxy decision, not a guess. "绝缘栅双极晶体管" resolves differently than "IGBT模块" — same component, different naming precision, different dataset. The mapping reflects that.
-        </p>
-        <p>
-          The search index carries a Chinese LCA terminology dictionary spanning tens of thousands of terms, tuned specifically for LCA practice. Without it, "镍板" fragments into tokens that match everything containing "镍" — nickel battery recycling, nickel refining, nickel alloy casting. With it, "镍板" resolves to nickel plate, and the noise disappears.
-        </p>
-        <p>
-          Cortex searches both Chinese and English name fields simultaneously. A query for "304 不锈钢" hits the Chinese name index for HiQLCD records and the English name index for Ecoinvent and EF records in the same pass. The result table shows dataset names in both languages — "冷硬卷, 304不锈钢 (Cold-rolled annealed coil, 304 stainless steel)" — so a Chinese factory can match it to a supplier report and a German verifier can read the EU-standard name without a second lookup.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §II Clarifying question -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="The clarifying question" numeral="II" title="Before the search, not after." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex asks one question before searching when the answer would materially change the result. It does not ask otherwise.
-        </p>
-        <p>
-          The conditions are precise. Primary aluminum and recycled aluminum differ by roughly 10× in carbon intensity — primary in China runs 14–20 kgCO₂e/kg, recycled aluminum 0.5–1.5. A query for "铝" without a route specification produces a result set that cannot be used for either an EPD or a CBAM filing. Cortex says this explicitly before pausing: the magnitude, the two options, and a third option to search both. The interface renders clickable buttons, not a text field asking the practitioner to type an answer they may not have memorized.
-        </p>
-        <p>
-          For carbon steel, the BF-BOF and EAF routes differ by 3–5×. For regional electricity, the spread across grids reaches 20×. For generic terms like "adhesive" or "plastic" that map to dozens of distinct substance classes, any result without disambiguation would be noise. Cortex asks in these cases. It skips the question when the material is already specified precisely: "冷轧 304 不锈钢卷板" carries an alloy grade, a process, and a product form. No question follows.
-        </p>
-        <p>
-          Every clarification includes a default value and a "search both" escape. Declining advances the search; it does not abort it. Per turn, Cortex asks at most once, covering at most three dimensions in a single panel. It does not loop.
-        </p>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Example search" numeral="I" title="An aluminium profile starts with a question about production." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <blockquote class="border-l border-rule pl-6 text-xl italic">“Find background data for aluminium window profiles made in China. The purchasing sheet lists them by the kilogram.”</blockquote>
+        <p>A kilogram of billet and a kilogram of finished profile describe different products. If the request leaves the process unclear, Cortex Chat may ask whether the study needs the metal alone or also covers extrusion. Other questions depend on what you already know: alloy grade, primary or recycled input, plant location or reference year.</p>
+        <p>Suppose the supplier confirms 6063 alloy and the study includes extrusion. Ask for records that cover that step. A search can turn up several candidates, one or no suitable match. If only billet data is available, ask which processes a proxy would leave out before deciding whether to use it.</p>
       </div>
     </div>
   </section>
 
-  <!-- §III Fourteen databases -->
   <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Fourteen databases" numeral="III" title="Authoritative data foundation. Both sides of the supply chain." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex draws on fourteen authoritative LCA databases — each licensed, curated, and structured for professional LCA practice. For any given query, the relevant databases are activated based on declared use case, region, and applicable standard. The result is a single ranked candidate list, not fourteen tabs the practitioner reconciles by hand.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">HiQLCD 1.4</strong> is the China-first database: tens of thousands of China-specific LCI records spanning every Chinese provincial grid. CN-BJ and CN-SH carry different electricity carbon intensities because northwest and eastern China have different coal-to-renewables ratios. Ecoinvent's China coverage has 2.3× regional variation. HiQLCD's is 18.7×. <strong style="font-weight: 500;">Ecoinvent 3.12</strong> provides international coverage and the standard naming practitioners and verifiers recognize across EU, global, and cross-border contexts. Both exist in the same query.
-        </p>
-        <p>
-          The rest of the fourteen: <strong style="font-weight: 500;">EF 3.1</strong> for EU PEF and CBAM compliance reference data; <strong style="font-weight: 500;">CarbonMinds 2.0</strong> for specialty chemicals; <strong style="font-weight: 500;">TianGong 1.0</strong> for Chinese academic LCI research; <strong style="font-weight: 500;">WorldSteel 1.0</strong> for industry-association steel reference data; <strong style="font-weight: 500;">HiQLCD-AL 2.0</strong> for aluminum supply chain depth; <strong style="font-weight: 500;">Agri-footprint 7.0</strong> for food and agriculture EPDs; and additional databases for regional and specialty coverage.
-        </p>
-        <p>
-          For CBAM, Cortex presents both sides in a single response. A Chinese steel exporter needs the actual production GWP from HiQLCD — the Chinese BF-BOF route at roughly 1.7–2.5 kgCO₂e/kg — and the EU reference value from EF or Ecoinvent for the declaration. Cortex retrieves both and returns them alongside each other.
-        </p>
-        <p>
-          Every result carries: dataset key, GWP100 (where licensed), unit, geographic region, system model, database name and version, and a link to the dataset detail page. One conversation turn. Full provenance attached.
-        </p>
-        <p class="font-serif italic" style="font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.98rem;">
-          A general AI may estimate from training data. Cortex retrieves from a licensed source. One guesses; the other knows.
-        </p>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Reading the results" numeral="II" title="Compare like with like before comparing GWP100." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p><strong>Source and version.</strong> Ask Chat to compare the version used in your last study with a later release of the same source. Keep the system model fixed. Check the reference year, region, process description and unit against the supplier’s specification. Follow the record link where available.</p>
+        <p><strong>System model.</strong> Within one ecoinvent release, ask for cut-off and APOS candidates separately. The models treat recycling and co-products differently. Check which model fits the study before comparing results. Even if both records use kilograms, differences in system boundary or characterisation method can make their GWP100 values unsuitable for direct comparison.</p>
+        <p><strong>Data quality.</strong> When available, the data quality indicator (DQI) runs from 0 to 1, with higher scores indicating better quality. The five dimensions describe data quality: Temporal, Geographic, Technology, Completeness and Reliability. Scores may be estimates, and a record may lack individual ratings. A high DQI tells you nothing about whether the record includes extrusion. Check the <a class="underline" href="/guides/search-results">guide to search results</a> for the distinction between data quality and match confidence.</p>
       </div>
     </div>
   </section>
 
-  <!-- §IV Data quality -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Data quality" numeral="IV" title="What the score reflects, and what it doesn't." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Every search candidate returns a data quality indicator. The score reflects two things Cortex can compute from the record itself: version currency — whether the dataset is from the current database release or an older one — and field completeness — whether the record carries the metadata that makes it usable.
-        </p>
-        <p>
-          This is a structural proxy, not a five-dimension Pedigree Matrix evaluation. The Pedigree Matrix scores — Temporal, Geographic, Technology, Completeness, Reliability — are authored by human LCA practitioners when a dataset enters a source database. Cortex retrieves and displays those scores where the source database provides them. Cortex's own DQI float is a rule-engine number: 0–1, computed at query time, based on version currency (weighted 60%) and field completeness (40%).
-        </p>
-        <p>
-          The distinction matters. A practitioner choosing between two candidates from the same database at the same version level will see the same version-currency component; the field-completeness component will separate them if one has a defined system boundary and the other does not. The score is a tiebreaker and a filter, not a substitute for reading the dataset record.
-        </p>
-        <p>
-          DQI is visible in the search response and in the API. It is not a column in the exported Excel file — the export carries GWP, source, version, system model, proxy notes, and dataset links. The DQI conversation happens in the search; the export carries the evidence.
-        </p>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Data access" numeral="III" title="The catalogue lists 19 sources. Access varies by field." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>Both sites list the same 8 commercial and 11 public sources. Versions and system models count once per source. A search covers the sources you select, which may be a subset of the catalogue.</p>
+        <p><strong>5 HiQ commercial sources.</strong> These withhold unit process records (UPRs) and individual exchanges. Upstream diagrams show names without quantities.</p>
+        <p><strong>3 third-party commercial sources.</strong> Viewing UPRs or individual exchanges requires specific permission. Permission to view a record does not include permission to export or forward it.</p>
+        <p><strong>11 public sources.</strong> Sign in to search. Each provider sets its own terms for use and redistribution.</p>
+        <p>Without a data licence, you can still find names, sources, versions, regions, system models and available links. Chat withholds restricted GWP100 values. Where individual records are eligible, you must confirm access for each one. Buying credits alone grants no access. A single value carries no rights to the full inventory, the database or a download.</p>
+        <p>Data licences are separate from your software subscription. The <a class="underline" href="/guides/database-licensing">data licensing guide</a> lists the sources, exceptions and export rules.</p>
       </div>
     </div>
   </section>
 
-  <!-- §V Memory -->
   <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Memory" numeral="V" title="What persists, what doesn't." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex retains what matters for the next search. It does not retain the conversation itself.
-        </p>
-        <p>
-          After a session closes, Cortex extracts and stores: the industry and LCA purpose the user has stated, the databases they prefer, the materials they search most frequently and the process routes they've specified, and the projects they're working on. A practitioner who has said "I always use HiQLCD for Chinese projects, Ecoinvent for EU EPDs" does not say it again. A practitioner new to LCA who asked for terminology explained in plain language gets the same register in every subsequent session without re-specifying it.
-        </p>
-        <p>
-          The raw conversation — the actual messages — spans the active conversation window. Beyond that, the oldest turns drop. The extracted preferences do not drop. They are a user profile, not a transcript.
-        </p>
-        <p class="font-serif italic" style="font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.98rem;">
-          Say "use Ecoinvent for EU EPDs" once. Cortex applies it next session.
-        </p>
-        <p>
-          Data source preference changes take one confirmation. A user mid-session who says "actually, use Ecoinvent for this query" will see a one-step confirmation prompt before the session's active database switches. Confirmed, the preference is applied immediately and stored for future sessions. The user decides; Cortex records it.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §VI Chat vs Cowork -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Which Cortex" numeral="VI" title="Chat answers questions. Cowork runs workflows." />
-      <p class="max-w-2xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        Chat and Cowork share the same retrieval engine. The scope of the work decides which to open.
-      </p>
-
-      <div class="mt-10 overflow-hidden rounded-sm border border-rule" style="background: var(--paper);">
-        <table class="w-full" style="border-collapse: collapse;">
-          <thead>
-            <tr style="background: var(--paper-rim);">
-              <th class="eyebrow text-left p-4 border-b border-rule"></th>
-              <th class="eyebrow text-left p-4 border-b border-rule" style="color: var(--shell);">Cortex Chat</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Cortex Cowork</th>
-            </tr>
-          </thead>
-          <tbody class="font-serif" style="font-size: 0.92rem; line-height: 1.5; font-variation-settings: 'opsz' 16;">
-            {compare.map(([label, chat, cowork]) => (
-              <tr>
-                <td class="p-4 border-b border-rule" style="color: var(--ink-mute); font-weight: 500;">{label}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink);">{chat}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink);">{cowork}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p class="mt-10 max-w-3xl font-serif" style="font-size: 1.02rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        A CBAM query in Chat returns candidates with sources attached, ready for the declarant's own calculation. A CBAM workflow in Cowork matches a full BOM, records every proxy substitution with bias direction in an append-only log, and exports an Excel file the verifier will read.
-      </p>
-      <p class="font-serif italic" style="font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.98rem;">
-        Don't judge the agent by trying Chat — Chat is the lighter mode by design.
-      </p>
-
-      <p class="mt-6">
-        <a href="/product/cowork" class="smallcaps" style="color: var(--shell);">Meet Cortex Cowork →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        Ask Cortex about a material.
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        One question is enough to start. Type a material name — in Chinese or English — and Cortex returns candidates from fourteen databases with sources attached.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/chat" class="ticket">Open Cortex Chat <span aria-hidden="true">→</span></a>
-        <a href="/docs" class="ticket-ghost">API access</a>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-serif" style="color: var(--ink-mute); font-variation-settings: 'opsz' 14;">
-        <a href="/standards" style="color: var(--ink-mute);">Standards alignment — ISO 14067, CBAM, EF method</a>
-        <a href="/security" style="color: var(--ink-mute);">Data handling</a>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Project workspaces" numeral="IV" title="Return to the aluminium search when the supplier replies." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>Group conversations by project, move an existing search into the right workspace and reopen it when the specification changes. Add the supplier’s reply to that conversation so the original request and the new evidence sit together.</p>
+        <p>To share a comparison, check the conversation and attachments for client details, supplier information and restricted data. Remove sensitive material before creating a snapshot. Choose an expiry and revoke the link earlier if needed. The recipient gets no database rights from the link.</p>
+        <p>Visitors can view the welcome page. Sign in to start a conversation on the site that holds your data permissions. China and international access are separate. Changing the interface language leaves the site unchanged.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="https://cortex.hiq.earth/chat" class="ticket">Open Cortex Chat</a>
+          <a href="/guides/sessions-sharing" class="ticket-ghost">Read about sharing</a>
+        </div>
       </div>
     </div>
   </section>

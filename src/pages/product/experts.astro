@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionMark from '@/components/SectionMark.astro';
+
+const title = 'Digital Experts for report review — HiQ Cortex';
+const description = 'Review EPD, product carbon footprint, organisational GHG, EU CBAM and LCA reports with Elena Shen. Access depends on individual and organisation permissions.';
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="container-page pt-14 md:pt-20 pb-14">
+    <p class="eyebrow mb-10 border-b border-rule pb-4">Product · Digital Experts</p>
+    <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">Review a report with Elena Shen.</h1>
+    <p class="mt-8 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; color: var(--ink-mute);">Individual and organisation permissions determine access to digital experts. Elena Shen reviews reports by authorisation. Snail, the LCA data and BOM expert, is coming soon.</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/chat?view=experts" class="ticket">View digital experts</a>
+      <a href="/chat?expert=shenqingyan" class="ticket-ghost">Open Elena Shen</a>
+    </div>
+  </section>
+
+  <section class="border-t border-rule" style="background: var(--paper-rim);">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Elena Shen · Report review" numeral="I" title="The report determines what to check." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>Sign in to see which experts you can use. A software subscription alone does not grant access to every expert. For a review with Elena Shen, bring the report and supporting files in PDF, DOCX or XLSX format.</p>
+        <p><strong>Environmental product declaration (EPD).</strong> Compare the declaration with the LCA project report and calculation sheets. Ask which declared unit each document uses, where the module boundaries fall and whether the reported figures agree under the applicable product category rules (PCR).</p>
+        <p><strong>Product carbon footprint · ISO 14067.</strong> Check the product system boundary against the inventory. If the report lists transport separately, ask which transport activities the inventory covers and where they appear in the emissions breakdown.</p>
+        <p><strong>Organisational greenhouse gas report · ISO 14064-1.</strong> Compare the sites included in the organisational boundary with those in the reporting tables. Review emissions classifications and disclosures, including how the report accounts for purchased electricity under the applicable rules.</p>
+        <p><strong>EU CBAM embedded emissions report.</strong> Specify the reporting period and applicable rules. Ask Elena to trace precursor materials to their supporting records, distinguish direct from indirect emissions and compare subtotals across worksheets. The declarant remains responsible for filing.</p>
+        <p><strong>Life cycle assessment (LCA) report.</strong> Check the scope, units and inventory across documents. If the report states a functional unit, ask how the amount of product in the inventory relates to the function described in the study.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Expert conversations" numeral="II" title="Keep the evidence with the question." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>Start a separate expert conversation for each case. Chat saves expert conversations independently, so you can return to a particular report without searching through unrelated questions. The web service processes conversations and uploads on the server. Submit only material you have permission to share.</p>
+        <p>Reviews can run in separate background threads. Leave the conversation and return to check progress. If you discover that a worksheet belongs to an earlier revision, stop the thread reviewing it and identify the replacement file before continuing.</p>
+        <p><strong>Example · Purchased electricity.</strong> Suppose the site list includes a second plant, but the electricity table names only one. Start with the source locations available in the case: a PDF page, a table or an excerpt.</p>
+        <blockquote class="border-l border-rule pl-6 text-xl italic">“Where does the report say whether the electricity total covers both plants? Show the passage and the corresponding worksheet entry.”</blockquote>
+        <p>The missing name alone cannot tell you whether a plant was omitted from the total. Request the site breakdown, add it to the conversation and ask Elena to compare it with the original finding. If the figures now agree, check whether the revised report also explains the coverage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule" style="background: var(--paper-rim);">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Review decisions" numeral="III" title="The verifier decides whether the evidence is sufficient." />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>For EPD reviews on the web, authorised users can download a Word review report and an Excel issue list. Use the issue list to request missing evidence and the report to discuss findings with the preparer. The <a class="underline" href="/solutions/epd-audit">EPD review example</a> follows a module total back to its worksheet.</p>
+        <p>The verifier chooses the applicable standards, PCR and versions, assesses the materiality of discrepancies and reaches the final conclusion. Elena can point to a gap in the file and check a correction. HiQ Cortex does not sign an independent verification opinion or issue certificates.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/chat?expert=shenqingyan" class="ticket">Open Elena Shen</a>
+          <a href="/solutions/epd-audit" class="ticket-ghost">Explore EPD review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="Coming soon" numeral="IV" title="Snail · LCA data and bills of materials" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>Snail will help organise units in purchasing lists, compare candidate datasets across sources and identify which materials and processes account for hotspots in a bill of materials (BOM).</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
