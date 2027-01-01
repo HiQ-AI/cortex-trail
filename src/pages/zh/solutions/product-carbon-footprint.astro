@@ -1,206 +1,88 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import DownloadButtons from '@/components/DownloadButtons.astro';
 import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const videoUrl = 'https://hiq-cortex-assets.s3.amazonaws.com/scenarios/videos/openlca-modeling.mp4';
-const posterUrl = 'https://hiq-cortex-assets.s3.amazonaws.com/scenarios/posters/openlca-modeling.jpg?v=6';
-
-const title = '产品碳足迹核算 — HiQ Cortex';
-const description =
-  '从 BOM 到 LCIA 结果，在 openLCA 内完成。Cortex Cowork 处理数据集匹配、产品系统构建与 LCIA 计算——每条假设有记录，每个决定经确认。';
-
-const stages = [
-  {
-    n: '01',
-    name: 'BOM → 背景数据',
-    body: '上传 BOM。Cortex 将每一行匹配到十四个 LCA 数据库中最近似的背景数据集——HiQLCD、Ecoinvent、EF、CarbonMinds 等。代理替换会标明名称及偏差方向。没有可靠匹配的行在建模前标记，等待从业者审核。',
-  },
-  {
-    n: '02',
-    name: '产品系统构建',
-    body: 'Cortex 直接驱动 openLCA：创建流、组装产品系统、连接前景与背景过程。功能单位、系统边界与 LCIA 方法由从业者指定一次，Cowork 在整个项目生命周期内的每次会话中一致沿用这些决定。',
-  },
-  {
-    n: '03',
-    name: 'LCIA 计算',
-    body: 'Cortex 在用户本地的 openLCA 实例中运行影响评价。默认方法：IPCC 2021 GWP100。其他影响类别——酸化、富营养化、水资源稀缺——可按需启用。结果以贡献分析形式呈现：按过程与流显示主要贡献者，而非单一汇总数字。',
-  },
-  {
-    n: '04',
-    name: '导出与文档',
-    body: '结果导出为结构化报告：建模范围、每个过程的数据来源、完整假设清单、按影响类别的 LCIA 结果、DQI 汇总。按需运行敏感性分析。导出内容可从记录的参数中完整复现——核查者无需重跑模型即可追溯全链。',
-  },
-];
-
-const checkpoints = [
-  ['数据替换', '目标数据集未找到。Cortex 指明替代数据集、说明差距（地区、生产路线、DQI），并在继续前请求确认。'],
-  ['边界简化', '上游过程截断需要一个准则——质量 <1%，还是环境影响 <1%。Cortex 说明准则并提问，由从业者决定。'],
-  ['分配方法', '共产品需要分配。Cortex 说明经济分配、质量分配与能量分配对结果的影响，并在建模前请从业者选择。'],
-  ['量级核查', 'LCIA 结果与可比研究相差一个数量级。Cortex 暂停，列出可能原因（单位换算、功能单位不一致、边界错误），在导出前请求确认。'],
-  ['openLCA 连接', '桌面端未打开或连接无法建立。Cortex 识别原因并给出修复步骤，而非静默重试。'],
-];
+const description = '在 Chat 选背景数据，用专用引擎计算。获授权后，可请沈清言核对已有的 ISO 14067 报告和底稿。';
 ---
 
-<BaseLayout title={title} description={description} locale="zh">
-
-  <!-- Hero -->
+<BaseLayout title="产品碳足迹背景数据选择与报告核对 · HiQ Cortex" description={description} locale="zh">
   <section class="relative">
     <div class="container-page pt-14 md:pt-20 pb-14">
-      <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">解决方案 · 产品碳足迹</p>
-        <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
-      </div>
-      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 24ch;">
-        从 BOM 到 LCIA 结果。<em style="color: var(--shell); font-style: italic; font-variation-settings: 'SOFT' 80;">每条假设，有据可查。</em>
+      <p class="eyebrow mb-10 border-b border-rule pb-4">解决方案 · 产品碳足迹</p>
+      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">
+        从产品碳足迹报告追到原始用量
       </h1>
       <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Cortex Cowork 在你本地的 openLCA 实例中运行完整的产品碳足迹工作流——数据集匹配、产品系统构建、LCIA 计算——并将每一个建模决定写入追加式项目日志。
+        {description}
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
-        <DownloadButtons locale="zh" />
-        <a href="/zh/product/cowork" class="ticket-ghost">Cowork 如何工作</a>
+        <a href="/chat" class="ticket">打开 Chat</a>
+        <a href="/zh/product/experts" class="ticket-ghost">查看数字专家</a>
       </div>
     </div>
   </section>
 
-  <!-- 视频演示（设置 videoUrl 以启用） -->
-  {videoUrl && (
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-14 md:py-16">
-      <div class="mx-auto max-w-4xl aspect-video overflow-hidden border border-rule">
-        <video src={videoUrl} poster={posterUrl} class="w-full h-full" controls preload="none" title="产品碳足迹演示" />
-      </div>
-    </div>
-  </section>
-  )}
-
-  <!-- §I 四个阶段 -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="工作流" numeral="I" title="四个阶段。一份项目日志。" />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        产品碳足迹研究遵循固定的决策序列。Cortex Cowork 处理每个阶段的机械性工作；在每一个需要判断的节点，从业者保留完整控制权。
-      </p>
-
-      <div class="mt-10 grid gap-px overflow-hidden border border-rule md:grid-cols-2" style="background: var(--rule);">
-        {stages.map((s) => (
-          <article class="p-6 md:p-8" style="background: var(--paper);">
-            <div class="flex items-baseline gap-3 mb-3">
-              <span class="font-mono" style="color: var(--shell); font-size: 0.85rem; letter-spacing: 0.04em;">{s.n}</span>
-              <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 30; font-size: 1.15rem; color: var(--ink);">{s.name}</h3>
-            </div>
-            <p class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 0.96rem;">{s.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- §II openLCA 集成 -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="openLCA 集成" numeral="II" title="Cortex 操作 openLCA。模型归你所有。" />
+      <SectionMark kicker="背景数据" numeral="I" title="工厂用的是哪种电？" />
       <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex Cowork 操作 openLCA，不替代它。用户本地的 openLCA 实例始终是模型的载体——Cortex 在 openLCA 内部创建流、建立过程连接、运行计算。
-        </p>
-        <p>
-          在 macOS 上启用 Computer Use 时，Cortex 可以直接与 openLCA 的图形界面交互——点击对话框、读取结果窗口、确认数据集选择——无需命令行或自定义插件。Windows 上的交互通过 openLCA 的内置连接接口进行。
-        </p>
-        <p>
-          模型保存在从业者的 openLCA 数据库中，Cortex 不持有副本。会话结束后，产品系统、过程与流仍保存在 openLCA 原位——从业者可访问、可编辑、可版本管理。
-        </p>
-        <p class="font-serif italic" style="color: var(--ink-mute);">
-          Computer Use（GUI 交互）仅限 macOS。与 openLCA 的连接两个平台都支持。
-        </p>
+        <p>以铝型材挤压厂为例。供应商给了一张电表抄表单，上面有用电量，单位是千瓦时。要选背景数据，还得确认用电地点、年份和接入电压等级。</p>
+        <blockquote class="border-l border-rule pl-6 italic" style="color: var(--shell);">“请比较中国工厂中压用电的候选数据。哪些记录描述送到用户端的电，哪些只算到发电厂出厂？请列出能查到的地区和参考年份。”</blockquote>
+        <p>Cortex Chat 可以按来源、版本和系统模型比较候选。发电和供电数据都可能按千瓦时计量，覆盖的环节却不同。先看各条记录有没有计入输配电损耗。</p>
+        <p>供应商只确认了用电国家，还可以问 Chat，选用不同区域的代理数据各自需要做什么假设。记下选择依据，以及拿到哪些资料后需要重选。没有合适的候选，就保留这个缺口。</p>
       </div>
     </div>
   </section>
 
-  <!-- §III 强制检查点 -->
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="强制检查点" numeral="III" title="五个场景：Cortex 暂停，等待确认。" />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        碳足迹模型的可信度取决于其假设是否经得起审查。Cortex 在每一个静默默认会留下无法解释的问题的节点暂停——这些都是核查者事后一定会问到的时刻。
-      </p>
+      <SectionMark kicker="模型计算" numeral="II" title="在专用引擎里计算产品碳足迹" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
+        <p>在建模工具中划定产品系统边界，把选好的背景数据关联到清单。工厂总用电量中，有多少归到这款型材？这一步需要有计算依据。</p>
+        <p>例如，一块电表可能覆盖多条生产线。先看抄表周期和产量统计期是否一致。多条线共用电表时，写明分摊依据，保留从全厂用电量算到挤压线用电量的工作表。</p>
+        <p>用研究选定的表征方法，在计算引擎里运行模型。Chat 中电力数据集显示的 GWP100 结果对应的是该条记录，不能直接当作成品型材的碳足迹。</p>
+        <p>把引擎输出、清单和分摊表放在一起。报告里列出的用电排放贡献，就能沿着这些材料查回电表读数。</p>
+      </div>
+    </div>
+  </section>
 
-      <ol class="mt-10 space-y-6 font-serif" style="font-size: 1rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        {checkpoints.map(([head, body], i) => (
-          <li class="grid grid-cols-[3rem_1fr] gap-4">
-            <span class="font-display italic" style="color: var(--shell); font-variation-settings: 'SOFT' 40; font-size: 1.05rem;">§ {String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <p class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 28; font-size: 1.05rem; line-height: 1.25; color: var(--ink);">{head}</p>
-              <p class="mt-2">{body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
+  <section class="border-t border-rule" style="background: var(--paper-rim);">
+    <div class="container-page py-20 md:py-24">
+      <SectionMark kicker="ISO 14067 报告核对" numeral="III" title="对照底稿，核对报告里的三处信息" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
+        <p>报告审核专家沈清言按授权开放。可提交已有的产品碳足迹报告和相关底稿，支持 PDF、DOCX 和 XLSX。提交前确认你有权提供这些材料。</p>
+        <p><strong>产品系统边界。</strong>请沈清言比对工艺流程图和范围说明。报告把挤压纳入边界后，清单里哪项记录了这条线的用电？</p>
+        <p><strong>清单口径。</strong>对照分摊表，核对清单里的单位、统计期和用量。表中的电量对应全厂、一条挤压线，还是报告所指的产品数量？</p>
+        <p><strong>排放分项。</strong>在结果表里找到用电排放归属的分项。如果制造环节已经包含用电，汇总表又把用电单列出来，核对两项如何计入总量。</p>
+      </div>
+    </div>
+  </section>
 
+  <section class="border-t border-rule">
+    <div class="container-page py-20 md:py-24">
+      <SectionMark kicker="补件复核" numeral="IV" title="差异出在哪张表？" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
+        <p>假设底稿写的是每批用电量，报告却把同一个数标成每千克用电量。可以请沈清言定位两处原文。</p>
+        <blockquote class="border-l border-rule pl-6 italic" style="color: var(--shell);">“请把清单行和报告原文列在一起。工作表在哪一步按这批成品型材的重量，把用电量折算到了每千克？”</blockquote>
+        <p>沿着页码、表格或摘录回到原件。缺少折算依据，就向工厂索取这批型材的生产记录。若模型输入有误，在引擎里改正后重算，更新受影响的表格。</p>
+        <p>把修订材料补到原专家会话，请沈清言复核这处差异。差异是否影响核查结论，由核查人判断。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule">
+    <div class="container-prose py-20 text-center">
       <Asterism />
-
-      <blockquote class="mx-auto max-w-3xl text-center">
-        <p class="pullquote">
-          每条假设经确认。每次确认被<em style="color: var(--shell); font-style: italic;">记录。</em>
-        </p>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- §IV 交付物 -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="交付物" numeral="IV" title="核查者无需重跑模型，即可追溯每一个结果。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          产品碳足迹会话的最终报告包含：建模范围（产品、功能单位、参考流、系统边界、地理与时间范围）；数据来源（每个过程所用数据库、版本与地区）；完整假设清单，涵盖所有数据替换、边界简化与分配选择；按影响类别的 LCIA 结果及贡献分析（前五大贡献者）；以及 DQI 汇总，标明可靠性评分低的数据集。
-        </p>
-        <p>
-          如需敏感性分析，Cortex 运行并纳入结果。标准情形：用更高 DQI 的替代数据集替换代理数据、更换分配方法、在指定截断准则处调整系统边界。报告同时记录基准结果和敏感性范围，并标明所变更的假设名称。
-        </p>
-        <p>
-          项目日志（<code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">progress.md</code>）跨会话累积每一个决定——第一次会话的决定在第十次会话中仍清晰可见。核查者拿到最终报告后，可将任何结果追溯到作出相应决定的那次会话。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §V 跨会话连续性 -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="跨会话连续性" numeral="V" title="项目记得已经决定了什么。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          产品碳足迹研究很少在一次会话内完成。功能单位、系统边界、LCIA 方法与分配规则在早期会话中确定，必须贯穿整个计算过程，不能在后续会话中重新讨论。
-        </p>
-        <p>
-          Cowork 在这四项建模要素确定的会话结束时，将这四项建模要素记录在项目中。后续每次会话开始时首先读取这些记录，并将其内容作为约束条件执行。在第二次会话中确定了"摇篮到出厂、截断系统模型、IPCC 2021 GWP100、质量分配"的从业者，在第七次会话中无需重新声明。
-        </p>
-        <p>
-          数据替换决定以同样方式累积：如果第三次会话确认"IGBT 模块"映射到 HiQLCD 中的电动汽车应用数据集，第八次会话不会重新执行该查询。映射已在记录中。会话从项目中断的地方继续。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
       <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        模型归你所有。审计路径内置其中。
+        核对已有报告
       </h2>
       <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Cortex Cowork 本地运行。openLCA 留在你的机器上。每次会话的决定积累在随项目文件夹一同存放的项目日志中。
+        登录后可以查看账号有权使用的数字专家。如果你已获准使用沈清言，带上产品碳足迹报告和相关底稿，从最想核实的一项排放数据问起。
       </p>
       <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <DownloadButtons locale="zh" />
-        <a href="/zh/solutions/bom-matching" class="ticket-ghost">先看 BOM 匹配</a>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-serif" style="color: var(--ink-mute); font-variation-settings: 'opsz' 14;">
-        <a href="/zh/standards" style="color: var(--ink-mute);">标准对齐 — ISO 14067、CBAM、EF 方法</a>
-        <a href="/zh/security" style="color: var(--ink-mute);">数据不离开你的设备</a>
+        <a href="/chat?expert=shenqingyan" class="ticket">打开沈清言会话</a>
+        <a href="/chat" class="ticket-ghost">查找背景数据</a>
       </div>
     </div>
   </section>
