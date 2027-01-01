@@ -54,9 +54,9 @@ const otherLocale = locale === 'zh'
       </span>
     </a>
 
-    <nav class="flex items-center gap-7">
+    <nav class="flex items-center gap-4 lg:gap-7">
       <details class="relative">
-        <summary class="smallcaps flex cursor-pointer list-none items-center gap-1" style="color: var(--ink-mute);">
+        <summary class="smallcaps flex cursor-pointer list-none items-center gap-1 whitespace-nowrap" style="color: var(--ink-mute);">
           <span class="hidden md:inline">{zh ? '产品' : 'Product'}</span>
           <span class="md:hidden">{zh ? '菜单' : 'Menu'}</span>
           <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5"/></svg>
@@ -68,12 +68,12 @@ const otherLocale = locale === 'zh'
         </div>
       </details>
       {links.map((item) => (
-        <a href={item.href} class="smallcaps hidden no-underline md:block" style="color: var(--ink-mute);">{item.label}</a>
+        <a href={item.href} class="smallcaps hidden whitespace-nowrap no-underline md:block" style="color: var(--ink-mute);">{item.label}</a>
       ))}
     </nav>
 
-    <div class="flex items-center gap-3">
-      <a href={otherLocale.href} class="smallcaps" style="text-decoration: none; color: var(--ink-faint);">
+    <div class="flex shrink-0 items-center gap-2.5 lg:gap-3">
+      <a href={otherLocale.href} class="smallcaps whitespace-nowrap shrink-0" style="text-decoration: none; color: var(--ink-faint);">
         {otherLocale.label}
       </a>
       <ThemeToggle />
