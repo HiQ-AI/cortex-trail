@@ -4,14 +4,12 @@ import SnailGlyph from '@/components/SnailGlyph.astro';
 import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'About — HiQ Cortex';
-const description =
-  'HiQ Cortex is an AI workbench built specifically for LCA, by HiQ-AI. Why we made it, and why the mascot is a snail.';
+const title = "About HiQ Cortex · HiQ-AI";
+const description = "Why HiQ-AI named its LCA workbench Cortex, chose a snail and cares about the note beside a dataset.";
 ---
 
 <BaseLayout title={title} description={description}>
 
-  <!-- Hero -->
   <section class="relative">
     <div class="container-page pt-14 md:pt-20 pb-14">
       <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
@@ -19,52 +17,50 @@ const description =
         <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
       </div>
       <h1 class="font-display" style="font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
-        HiQ-AI, and why we built Cortex.
+        Slow, on purpose.
       </h1>
       <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.22rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        HiQ Cortex is an AI workbench built specifically for LCA — connecting authoritative databases, driving the tools practitioners already use, and compressing years of expert judgment into one conversation without cutting the corners that make the answer worth trusting.
+        At HiQ-AI, we built HiQ Cortex around a question that comes up in life cycle assessment: why did you choose that dataset?
       </p>
     </div>
   </section>
 
-  <!-- The company -->
   <section class="border-t border-rule">
     <div class="container-page py-16 md:py-20">
       <div class="grid gap-12 md:grid-cols-[1fr_1.3fr] md:gap-16 items-start">
         <div style="color: var(--ink);">
           <SnailGlyph class="w-full max-w-sm" />
           <p class="margin-note mt-6">
-            HiQ-AI maintains <em>HiQLCD</em>, the China-focused LCA emissions database. Cortex connects to it — and to thirteen other indexed databases — through a single conversation.
+            The snail on the workbench. Its shell stands for the evidence that belongs beside a result.
           </p>
         </div>
 
         <div class="max-w-2xl">
-          <SectionMark kicker="The company" numeral="I" title="HiQ-AI, in one paragraph." />
+          <SectionMark kicker="The company" numeral="I" title="HiQ-AI and HiQLCD" />
           <p class="font-serif" style="font-size: 1.1rem; line-height: 1.7; font-variation-settings: 'opsz' 20; color: var(--ink);">
-            HiQ-AI is a Shanghai-registered technology company building data infrastructure and intelligence tools for the life cycle assessment industry. We maintain <strong style="font-weight: 500;">HiQLCD</strong> — a structured LCA emissions database covering materials, processes, and supply-chain proxies — and we build Cortex on top of it. Our two products are <a href="/product/chat">Cortex Chat</a>, a conversational retrieval and reasoning interface for LCA practitioners, and <a href="/product/cowork">Cortex Cowork</a>, a desktop agent that manages multi-session LCA projects locally. Both products are built for independent LCA consultants and corporate sustainability teams preparing CBAM filings, EPD reports, and Scope 3 disclosures.
+            At HiQ-AI, we build HiQ Cortex and maintain <strong>HiQLCD</strong>, one of its commercial data sources. A database describes each step at a plant. A purchase order may hide those same steps behind a part number. We built the workbench to help practitioners compare the two.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Why we built this -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Why we built it" numeral="II" title="The bottleneck was never data." />
+      <SectionMark kicker="The name" numeral="II" title="What does a sheet of aluminium include?" />
 
       <div class="max-w-3xl space-y-6 font-serif" style="font-size: 1.08rem; line-height: 1.7; font-variation-settings: 'opsz' 20; color: var(--ink);">
         <p>
-          The global life cycle inventory landscape holds millions of records across dozens of databases. Every practitioner with an Ecoinvent license has more data than any single project requires. The bottleneck was never volume — it was <em>reading the question right</em>.
+          Take an illustrative purchase order. The line reads “aluminium sheet”. The buyer knows exactly what to order. An LCA practitioner still has a question: does the dataset for that purchase include rolling the metal into sheet?
         </p>
         <p>
-          For thirty years, every LCA project has split the same way: sixty to seventy percent data work — collecting, translating, matching, confirming proxies — and twenty to thirty percent modelling and reporting. The data work is the part that has always depended on expert judgment. It is time-consuming, expensive to scale, and nearly impossible to audit after the fact.
+          Imagine the inventory already includes a separate rolling process. Pair it with a dataset for finished sheet that includes the same operation and the study counts rolling twice. Substitute an ingot dataset without checking what happens between casting and rolling and a process might go missing. The word “aluminium” fits either search.
         </p>
         <p>
-          CBAM, EU CPR, Scope 3 — every new regulation adds data work, not modelling work.
+          We borrowed the name <em>Cortex</em> from the cerebral cortex, the thin layer of the brain that brings sensory information together with memory and language. We liked the image of a thin layer. Much of the knowledge needed to answer the question is already there, scattered between a purchase order, a process description and the person who built the model.
         </p>
         <p>
-          Cortex is our answer — built to compress a practitioner's chain from question to traceable answer into one conversation, without skipping any of the steps that make the answer worth trusting.
+          In <a href="/product/chat">Cortex Chat</a>, you can describe what the plant buys and which operations the inventory already covers. Ask for candidates from the relevant region and compare their process descriptions, versions and system models. If the descriptions leave the rolling boundary unclear, you have a specific question for the supplier or data provider.
         </p>
       </div>
 
@@ -72,26 +68,22 @@ const description =
 
       <blockquote class="mx-auto max-w-3xl text-center">
         <p class="pullquote">
-          AI doesn't replace LCA experts. It multiplies them.
+          “Where did you count the rolling?” is a good question to leave in the margin.
         </p>
       </blockquote>
     </div>
   </section>
 
-  <!-- Why a snail -->
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="The mascot" numeral="III" title="We picked the opposite of a rocket." />
+      <SectionMark kicker="The mascot" numeral="III" title="Why we chose a snail" />
 
       <div class="max-w-3xl space-y-6 font-serif" style="font-size: 1.08rem; line-height: 1.7; font-variation-settings: 'opsz' 20; color: var(--ink);">
         <p>
-          Choosing a mascot for Cortex, we went against every instinct the category rewards.
+          When we went looking for a symbol for Cortex, we kept coming back to the moment after a search. The screen is full of plausible names. Your cursor is over a row. This is a good time to slow down.
         </p>
         <p>
-          The default AI image is a lightning bolt, a rocket, a neural dendrite — fast, forceful, omniscient. LCA has never been that kind of discipline. A single CBAM filing can involve weeks of system-boundary debate, BOM decomposition, and proxy judgment calls across a dozen databases. Every step needs to be auditable, questionable, traceable back to its source. What clients actually need is not "answered fast" — it is "answered correctly, with a clear account of why."
-        </p>
-        <p>
-          A snail is the shape of that requirement. So we chose a snail.
+          A snail suited us. Watch one cross a paving stone after rain and you can see, in the same glance, where it is, what it carries and where it has been. All three matter when someone else has to read a study.
         </p>
       </div>
 
@@ -101,53 +93,51 @@ const description =
         <article class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
           <div class="eyebrow mb-3" style="color: var(--shell);">Slow</div>
           <p>
-            "Slow" is a marketing risk. The category sells speed. We sell the opposite — and we mean it as a promise, not a limitation. The slowness is in the discipline: the boundary debate that does not get skipped, the proxy disagreement that does not get averaged away, the verifier question that gets answered the first time. Speed is for retrieval. Slow is for reasoning. Both belong in the same tool.
+            Go back to the inventory before choosing the sheet dataset. Find the row for rolling and check what enters that process. The answer might be a slab rather than an ingot. That detail changes which upstream records are worth comparing. A search can wait while you open the drawing.
           </p>
           <p class="mt-4 font-display italic" style="color: var(--shell); font-variation-settings: 'SOFT' 60, 'opsz' 24; font-size: 1.05rem;">
-            Slow is the most important promise we can make.
+            What went into the rolling mill?
           </p>
         </article>
 
         <article class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
           <div class="eyebrow mb-3" style="color: var(--shell);">Shell</div>
           <p>
-            The snail's shelter is also its accountability. It cannot leave its house behind. Every place it has been, it has been with the same structure on its back. We chose the shell because LCA work demands the same posture: the source, the assumption, the proxy note, the system model — these are not metadata to be cleaned up later. They are part of the answer. A number that arrives without them has not, in any defensible sense, arrived.
+            The shell is what travels with the choice. In the study notes, put the source, version and system model beside the record you used. If the closest available process represents another region, name the region and explain why it serves as a proxy. That sentence belongs next to the dataset while the choice is fresh.
           </p>
           <p class="mt-4 font-serif italic" style="font-variation-settings: 'opsz' 14; color: var(--ink-mute); font-size: 0.96rem;">
-            The shell is the answer's accountability — not its packaging.
+            Which part of the choice was an assumption?
           </p>
         </article>
 
         <article class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
           <div class="eyebrow mb-3" style="color: var(--shell);">Trail</div>
           <p>
-            We picked the trail as the third image because it is the part of the snail that other animals get to see. A snail's trail is public. Anyone can follow it, in either direction, with no permission required. That is the model for what we think Cortex should produce: not a number behind a wall, but a path through the work — followable by your auditor, your colleague who picks up the project next quarter, your future self going back to defend a 2024 filing in 2027. The trail is what survives the people who made it.
+            A colleague reviewing the study can follow a note back to a worksheet or a supplier specification. In a report review, <a href="/product/experts">Elena Shen</a> can point to a page or table so the reviewer can check the passage in context. The reader still needs permission to see restricted data. A useful citation tells them which record to request.
           </p>
           <p class="mt-4 font-serif italic" style="font-variation-settings: 'opsz' 14; color: var(--ink-mute); font-size: 0.96rem;">
-            The trail outlives the conversation. That is the design intent.
+            Where can the next reader check?
           </p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
   <section class="border-t border-rule">
     <div class="container-prose py-24 text-center">
       <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.02; letter-spacing: -0.02em;">
-        Work with us.
+        Bring a data question.
       </h2>
       <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Questions about Cortex, API access, or integration partnerships.
+        Tell us which material you are studying and where the process boundary is unclear. A description of the problem is enough; leave client names and confidential files out of the message.
       </p>
       <div class="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-4 font-serif" style="font-size: 0.98rem; font-variation-settings: 'opsz' 18;">
-        <a href="mailto:info@hiqlcd.com" class="ticket">info@hiqlcd.com</a>
+        <a href="mailto:info@hiqlcd.com" class="ticket">Email HiQ-AI</a>
       </div>
       <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-serif" style="color: var(--ink-mute); font-variation-settings: 'opsz' 14;">
-        <a href="/docs" style="color: var(--ink-mute);">API docs</a>
+        <a href="/docs" style="color: var(--ink-mute);">CLI &amp; Integrations</a>
         <a href="https://hiq.earth" style="color: var(--ink-mute);">HiQ-AI</a>
         <a href="https://hiqlcd.com" style="color: var(--ink-mute);">HiQLCD data platform</a>
-        <a href="https://github.com/HiQ-AI/cortex-desktop" style="color: var(--ink-mute);">github · cortex-desktop</a>
       </div>
     </div>
   </section>

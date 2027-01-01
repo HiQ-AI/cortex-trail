@@ -2,158 +2,100 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
-import DownloadButtons from '@/components/DownloadButtons.astro';
 import { organizationLd, websiteLd } from '@/lib/seo';
 
-const title = 'HiQ Cortex — LCA 工作台，每一行都经得起追问';
-const description =
-  '有别于通用 AI，Cortex 为 LCA 专门构建：连接权威数据库、直接驱动专业软件，推理链完整呈现。';
-
-const jsonLd = [organizationLd(), websiteLd()];
-
-// 两款产品 — 首页摘要版
-const products = [
+const title = 'HiQ Cortex — 查背景数据、核对报告的 LCA 工作台';
+const description = '用 Cortex Chat 比较背景数据，请沈清言核对报告与底稿，或通过命令行和已开通的 API 接入已有工具。';
+const paths = [
   {
-    name: 'Cortex Chat',
-    label: 'CORTEX CHAT · WEB',
-    body:
-      '中英文都行：Cortex 先反问一句——牌号、地区、年份。再按方法学挑库检索，回来的是按贴合度排序的候选清单，每条注明来路。不平均，不出单一数字。',
-    primary: { href: '/chat', label: '打开 Cortex Chat' },
-    secondary: { href: '/zh/product/chat', label: '产品详情' },
+    label: 'Cortex Chat',
+    title: '找背景数据',
+    body: '从物料清单里挑一行，告诉 Chat 材料名称和用途。先按产地、工艺和单位比较候选数据集。等供应商确认了合金牌号，再回到项目里，接着上次的对话缩小检索范围。',
+    href: '/zh/product/chat',
+    action: '了解 Cortex Chat',
   },
   {
-    name: 'Cortex Cowork',
-    label: 'CORTEX COWORK · DESKTOP',
-    body:
-      '落在你电脑上：读项目文件，在你的引擎里运行计算——openLCA、brightway 或积木LCA，把每一次替代决策写进项目里的版本化日志。日志随项目留存，复核时可沿原路走回去。',
-    secondary: { href: '/zh/product/cowork', label: '产品详情' },
-    download: true,
+    label: '数字专家',
+    title: '核对报告',
+    body: '报告审核专家沈清言按授权开放。声明和底稿里的数字对不上，可以请沈清言找出对应的页码或表格，补齐材料后再复核。小蜗牛是 LCA 数据与 BOM 专家，即将开放。',
+    href: '/zh/product/experts',
+    action: '查看专家',
   },
-];
-
-const scenarios = [
-  { href: '/zh/solutions/bom-matching', label: 'BOM 匹配' },
-  { href: '/zh/solutions/product-carbon-footprint', label: '产品碳足迹' },
-  { href: '/zh/solutions/lca-dataset-authoring', label: '数据集创作' },
-  { href: '/zh/solutions/ilcd-validation', label: 'ILCD 校验' },
-  { href: '/zh/solutions/epd-audit', label: 'EPD 审计' },
+  {
+    label: 'CLI 与集成',
+    title: '接入已有工具',
+    body: '在已有脚本里查背景数据，或检索已发布的环境产品声明（EPD），各有对应的命令行工具。要审核手头的 EPD 案卷，可以用本地审核工具。应用对接前，先确认组织已开通哪些接口。',
+    href: '/zh/docs',
+    action: '选择命令行工具',
+  },
 ];
 ---
 
-<BaseLayout title={title} description={description} locale="zh" jsonLd={jsonLd}>
-
-  <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="container-page pt-14 md:pt-20 pb-24 md:pb-32">
-
-      <div class="rise rise-1 mb-10 border-b border-rule pb-4">
-        <p class="eyebrow">HiQ Cortex · LCA 工作台</p>
-      </div>
-
-      <div class="relative">
-        <h1 class="rise rise-2 font-display" style="font-size: clamp(2.8rem, 8vw, 6.2rem); line-height: 1.15; letter-spacing: -0.015em; font-variation-settings: 'SOFT' 30, 'opsz' 144; font-weight: 400;">
-          <em style="color: var(--shell); font-style: italic; font-variation-settings: 'SOFT' 80;">LCA 工作台</em>，<br/>
-          每一行都<span style="color: var(--ink-faint);">经得起追问。</span>
-        </h1>
-
-        <p class="rise rise-3 mt-12 max-w-3xl font-serif italic" style="font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.85; font-variation-settings: 'opsz' 24; color: var(--ink);">
-          有别于通用 AI，Cortex 为 LCA 专门构建：连接权威数据库、直接驱动专业软件，推理链完整呈现。
-        </p>
-
-        <div class="rise rise-5 mt-14 flex flex-wrap items-center gap-4">
-          <a href="/chat" class="ticket">试用 Cortex Chat <span aria-hidden="true">→</span></a>
-          <a href="/zh/product/chat" class="ticket-ghost">看产品怎么工作</a>
-        </div>
-      </div>
+<BaseLayout title={title} description={description} locale="zh" jsonLd={[organizationLd(), websiteLd()]}>
+  <section class="container-page py-14 md:py-20">
+    <p class="rise rise-1 eyebrow mb-8 border-b border-rule pb-4">HiQ Cortex · HiQ-AI</p>
+    <h1 class="rise rise-2 font-display" style="font-size: clamp(2.35rem, 7vw, 6rem); line-height: 1.1; letter-spacing: -0.03em; font-variation-settings: 'SOFT' 30, 'opsz' 144;">
+      查数据、核对报告的<br /><em style="color: var(--shell);">LCA 工作台</em>
+    </h1>
+    <p class="rise rise-3 mt-8 max-w-3xl font-serif italic" style="font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.55;">
+      用 Cortex Chat 比较材料的背景数据。获授权后，可请沈清言查找报告数字对应的底稿。
+    </p>
+    <div class="rise rise-5 mt-8 flex flex-wrap items-center gap-4">
+      <a href="/chat" class="ticket">打开 Chat <span aria-hidden="true">→</span></a>
+      <a href="/zh/product/experts" class="ticket-ghost">查看专家</a>
     </div>
   </section>
 
-  <!-- 数据工作统计 -->
   <section class="border-t border-rule">
-    <div class="container-page py-12 md:py-14">
-      <p class="max-w-3xl font-serif italic" style="font-size: clamp(1.12rem, 1.7vw, 1.35rem); line-height: 1.85; font-variation-settings: 'opsz' 24; color: var(--ink);">
-        每一个 LCA 项目六七成是数据工作——收集、处理、把供应商数据匹配到权威数据集。HiQ-AI 为此专门构建了 Cortex。
-      </p>
-    </div>
-  </section>
-
-  <!-- 两款产品 -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="同一引擎，两个界面" numeral="I" title="Chat 答问题；Cowork 跑流程。" />
-
-      <div class="mt-14 grid gap-px overflow-hidden border border-rule md:grid-cols-2" style="background: var(--rule);">
-        {products.map((p) => (
-          <article class="p-10 md:p-12 flex flex-col gap-5" style="background: var(--paper);">
-            <p class="eyebrow" style="color: var(--shell);">{p.label}</p>
-            <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 60; font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.1; letter-spacing: -0.015em;">{p.name}</h3>
-            <p class="font-serif" style="line-height: 1.85; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 1.04rem;">{p.body}</p>
-            <div class="mt-auto flex flex-wrap items-center gap-4 pt-4">
-              {p.download
-                ? <DownloadButtons locale="zh" />
-                : <a href={p.primary.href} class="ticket">{p.primary.label} <span aria-hidden="true">→</span></a>}
-              <a href={p.secondary.href} class="smallcaps" style="text-decoration: none; color: var(--ink-mute);">{p.secondary.label} →</a>
-            </div>
+    <div class="container-page py-16">
+      <SectionMark kicker="三个入口" numeral="I" title="从手头的任务开始。" />
+      <div class="mt-10 grid gap-px border border-rule bg-rule md:grid-cols-3">
+        {paths.map((path) => (
+          <article class="flex flex-col p-6 lg:p-8" style="background: var(--paper);">
+            <p class="eyebrow">{path.label}</p>
+            <h3 class="mt-4 font-display text-2xl">{path.title}</h3>
+            <p class="mt-4 mb-6 grow font-serif leading-relaxed" style="color: var(--ink-mute);">{path.body}</p>
+            <a class="smallcaps self-start" href={path.href}>{path.action} <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
-
-      <p class="mt-10 max-w-3xl font-serif" style="font-size: 0.98rem; line-height: 1.85; font-variation-settings: 'opsz' 18; color: var(--ink-mute);">
-        另：<strong style="font-weight: 500; color: var(--shell);">Cortex Dispatch</strong>——手机派活，回桌面看 Cowork 跑完。
-      </p>
     </div>
   </section>
 
-  <!-- 场景 -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="它用来做什么" numeral="II" title="真实的 LCA 活，从头跑到尾。" />
-      <div class="mt-12 grid gap-px overflow-hidden border border-rule sm:grid-cols-2 lg:grid-cols-3" style="background: var(--rule);">
-        {scenarios.map((s) => (
-          <a href={s.href} class="flex items-center justify-between p-6 transition-colors hover:bg-[var(--paper-rim)]" style="background: var(--paper); text-decoration: none;">
-            <span class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 28; font-size: 1.05rem; color: var(--ink);">{s.label}</span>
-            <span class="smallcaps" aria-hidden="true" style="color: var(--shell);">→</span>
-          </a>
-        ))}
-        <a href="/zh/guides" class="flex items-center justify-between p-6 transition-colors hover:brightness-95" style="background: var(--paper-rim); text-decoration: none;">
-          <span class="smallcaps" style="color: var(--ink-mute);">全部指南与场景</span>
-          <span class="smallcaps" aria-hidden="true" style="color: var(--shell);">→</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 信任条 -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page flex flex-wrap items-center justify-between gap-4 py-10">
-      <p class="max-w-2xl font-serif" style="font-size: 0.98rem; line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink-mute);">
-        输出对齐 ISO 14067、EN 15804、GHG Protocol 与 CBAM。数据留在你的机器上。
-      </p>
-      <div class="flex gap-6">
-        <a href="/zh/standards" class="smallcaps" style="color: var(--shell); text-decoration: none;">标准对齐 →</a>
-        <a href="/zh/security" class="smallcaps" style="color: var(--shell); text-decoration: none;">安全 →</a>
+    <div class="container-page grid gap-10 py-16 md:grid-cols-2">
+      <SectionMark kicker="EPD 审核示例" numeral="II" title="声明按平方米，底稿按千克，怎么比？" />
+      <div class="space-y-5 font-serif text-lg">
+        <p>一份地板 EPD 的声明单位是 1 平方米，计算底稿却按千克列结果。要把两边的数值放在一起比，得先知道每平方米地板有多重。</p>
+        <p>获得授权后，把声明 PDF 和底稿 XLSX 交给沈清言，问一句：“哪张表给出了换算依据？”如果材料里缺了单位面积质量，就向厂家补要规格表，再请沈清言复核。</p>
+        <a href="/zh/solutions/epd-audit" class="smallcaps">查看 EPD 审核流程 →</a>
       </div>
     </div>
   </section>
 
-  <!-- 收尾 -->
+  <section class="container-page py-16">
+    <SectionMark kicker="授权与标准" numeral="III" title="哪些信息可以用来核对？" />
+    <div class="mt-8 grid gap-8 font-serif text-lg md:grid-cols-2">
+      <p>Chat 目录列有 19 个数据源，其中 8 个商业、11 个公开。能查到条目名称，未必能看到受限数值。导出还需单独确认权限。 <a href="/zh/guides/database-licensing">查看数据许可 →</a></p>
+      <p>沈清言可以指出证据缺口。适用哪些标准和产品种类规则、差异是否重大、最终结论如何，都由核查人判断。 <a href="/zh/standards">查看标准 →</a></p>
+    </div>
+  </section>
+
   <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <Asterism class="mb-10" />
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; letter-spacing: -0.01em;">
-        从一个问题开始。
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.1rem; line-height: 1.75; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        不必准备齐全。一个材料名、一道工艺问题、一个拿不准的因子，任一都是起点。Cortex 会把推理写给你看。
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/chat" class="ticket">试用 Cortex Chat <span aria-hidden="true">→</span></a>
-        <a href="/zh/pricing" class="ticket-ghost">查看定价</a>
-      </div>
-      <p class="mt-6 font-mono" style="font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-faint);">
-        <a href="mailto:info@hiqlcd.com" style="color: var(--ink-faint); text-decoration: none;">info@hiqlcd.com</a>
-      </p>
+    <div class="container-prose py-16">
+      <SectionMark kicker="HiQ-AI" numeral="IV" title="为什么是蜗牛？" />
+      <p class="mt-8 font-serif text-xl leading-relaxed">蜗牛走过的路，回头还能看见。我们选它做标志，想到的是几个月后接手这份研究的同事。在代理数据旁多写一句“牌号相同，产地不同”，等供应商补来资料，接手的人就知道该回头查哪一条。</p>
+      <a href="/zh/about" class="smallcaps mt-6 inline-block">了解 HiQ-AI →</a>
     </div>
   </section>
 
+  <section class="container-prose text-center">
+    <Asterism class="mb-10" />
+    <h2 class="font-display text-display-md">先查一种材料。</h2>
+    <p class="mx-auto mt-6 max-w-xl font-serif text-lg italic">登录 Chat，先说说要查的材料叫什么、在哪儿生产。Free 方案每周可用 10 个任务，其中最多 1 个文件任务。</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+      <a href="/zh/guides" class="ticket">阅读使用指南 →</a>
+      <a href="/zh/pricing" class="ticket-ghost">查看定价</a>
+    </div>
+  </section>
 </BaseLayout>

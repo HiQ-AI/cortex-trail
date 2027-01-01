@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionMark from '@/components/SectionMark.astro';
+
+const title = '数字专家 · 报告审核 — HiQ Cortex';
+const description = '沈清言按授权核对 EPD、产品碳足迹、组织温室气体、EU CBAM 和 LCA 报告，定位原文并复核整改材料。小蜗牛即将开放。';
+---
+
+<BaseLayout title={title} description={description} locale="zh">
+  <section class="container-page pt-14 md:pt-20 pb-14">
+    <p class="eyebrow mb-10 border-b border-rule pb-4">产品 · 数字专家</p>
+    <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">请沈清言核对报告。</h1>
+    <p class="mt-8 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; color: var(--ink-mute);">沈清言向获授权的个人和组织开放，负责核对报告。LCA 数据与 BOM 专家小蜗牛即将开放。</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/chat?view=experts" class="ticket">查看数字专家</a>
+      <a href="/chat?expert=shenqingyan" class="ticket-ghost">与沈清言对话</a>
+    </div>
+  </section>
+
+  <section class="border-t border-rule" style="background: var(--paper-rim);">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="沈清言 · 报告审核专家" numeral="I" title="五类报告分别查什么？" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>登录 Chat 后可以看到你有权使用的数字专家。软件订阅不自动开通所有专家。请沈清言预审时，把报告和底稿放进同一案卷，支持 PDF、DOCX 和 XLSX 格式。</p>
+        <p><strong>环境产品声明（EPD）。</strong>把声明、LCA 项目报告和计算底稿放在一起，参照适用的产品种类规则（PCR），核对声明单位、模块边界和数值。两张表的合计不同，可以先查各自包含哪些模块。</p>
+        <p><strong>产品碳足迹报告 · ISO 14067。</strong>按产品系统边界核对清单口径与排放分项。例如，报告里单列了运输排放，就可以追问清单覆盖了哪几段运输，各段在分项表中列在哪里。</p>
+        <p><strong>组织温室气体报告 · ISO 14064-1。</strong>对照组织边界与披露表里的场所清单，查看排放分类和披露内容。涉及外购电力时，按适用规则核对购电口径，确认各场所采用的口径在报告中如何说明。</p>
+        <p><strong>EU CBAM 隐含排放报告。</strong>说明报告期和适用规则，请沈清言沿前体材料查找对应凭据，区分直接排放与间接排放，逐项加总明细，与汇总表核对。申报人负责提交。</p>
+        <p><strong>生命周期评价（LCA）报告。</strong>跨文档核对研究范围、单位和清单。例如，正文给出了功能单位，可以追问清单中的产品用量对应什么参考流，底稿有没有说明这一用量怎样满足研究所述的功能。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="专家会话" numeral="II" title="从一处差异追到原文。" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>每份案卷可以单开一个专家会话。专家会话独立保存，下次核对同一份报告时，打开对应历史记录即可。Web 端会话和上传文件由服务端处理，只提交获准在线处理的材料。</p>
+        <p>审核可以分线程在后台进行。离开会话后再回来，可以回看进度，继续接收更新。发现某张底稿用的是旧版时，可以只停止正在核对这份材料的线程，注明替换文件后再继续。</p>
+        <p><strong>示例 · 外购电力。</strong>假设组织边界里列了两座工厂，购电表却只写了一座。按案卷中已有的定位信息，打开报告对应的 PDF 页、表格或原文摘录，再沿着这个问题往下问。</p>
+        <blockquote class="border-l border-rule pl-6 text-xl italic">“报告哪一段说明购电量是否包含两家工厂？请找出原文和底稿中对应的那一行。”</blockquote>
+        <p>表里少一个厂名，还不能断定合计漏算。向编制方索取分厂明细，补进原会话，请沈清言对照原问题复核。即使明细已经与合计相符，还可以追问修订稿有没有把覆盖范围写清楚。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule" style="background: var(--paper-rim);">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="整改复核" numeral="III" title="证据够不够，由核查人判断。" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>对于 EPD 审核，获授权的用户可在 Web 端下载 Word 审核报告和 Excel 问题清单。可用问题清单逐项索取补件，拿审核报告与编制方讨论差异。<a class="underline" href="/zh/solutions/epd-audit">查看 EPD 审核示例</a>，了解怎样从模块合计追到底稿。</p>
+        <p>核查人确定适用标准、PCR 及版本，判断差异的重大性，并作出最终结论。沈清言可以指出证据缺口、核对修订内容。HiQ Cortex 不签署独立核查意见，也不出具证书。</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/chat?expert=shenqingyan" class="ticket">与沈清言对话</a>
+          <a href="/zh/solutions/epd-audit" class="ticket-ghost">查看 EPD 审核</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-rule">
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="即将开放" numeral="IV" title="小蜗牛 · LCA 数据与 BOM 专家" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>小蜗牛将支持整理采购清单中的计量单位、比较不同来源的候选数据集，以及分析物料清单（BOM）中的材料与工序热点。</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

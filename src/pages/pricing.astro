@@ -3,193 +3,110 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionMark from '@/components/SectionMark.astro';
 import { faqLd } from '@/lib/seo';
 
-const title = 'Pricing — HiQ Cortex';
-const description =
-  'Three plans. Start free. Pro €99/month, Plus €299/month with Cortex Cowork. A clear line on what Cowork requires and which databases are licensed separately.';
+const title = "Cortex Chat pricing · HiQ Cortex";
+const description = "International prices in euros for Free, Pro and Plus. Compare Chat allowances and check which database licenses, experts and APIs require separate access.";
 
 const plans = [
   {
-    name: 'Free',
-    price: '€0',
-    period: '',
-    items: [
-      ['Database search',    'Try-it-out queries'],
-      ['Conversation memory', '—'],
-      ['Cortex Cowork',      '—'],
-      ['File read/write',    '—'],
-      ['Skills marketplace', '—'],
-      ['Mobile dispatch',    '—'],
-    ],
+    name: "Free",
+    price: "€0",
+    period: "",
+    annual: "",
+    usage: "10 tasks per week, including at most one task with a file.",
   },
   {
-    name: 'Pro',
-    price: '€99',
-    period: '/month · or €899/year (25% off)',
-    items: [
-      ['Database search',    '14 LCA databases'],
-      ['Conversation memory', 'Yes'],
-      ['Cortex Cowork',      '—'],
-      ['File read/write',    '—'],
-      ['Skills marketplace', '—'],
-      ['Mobile dispatch',    '—'],
-    ],
+    name: "Pro",
+    price: "€99",
+    period: "/ month",
+    annual: "or €899 / year",
+    usage: "A higher allowance than Free for comparing datasets and returning to project conversations.",
   },
   {
-    name: 'Plus',
-    price: '€299',
-    period: '/month · or €2699/year (25% off)',
-    items: [
-      ['Database search',    '14 LCA databases'],
-      ['Conversation memory', 'Yes'],
-      ['Cortex Cowork',      'Yes'],
-      ['File read/write',    'Yes'],
-      ['Skills marketplace', 'Yes'],
-      ['Mobile dispatch',    'Yes'],
-    ],
-    highlight: true,
+    name: "Plus",
+    price: "€299",
+    period: "/ month",
+    annual: "or €2,699 / year",
+    usage: "More Chat tasks than Pro.",
   },
 ];
 
 const faqs = [
   {
-    q: 'Can the subscription be cancelled?',
-    a: 'Yes. Cancellation is self-serve through the customer billing portal, accessible from Desktop Settings → Billing → Manage subscription. The plan reverts to Free at the end of the current billing period.',
+    q: "Does Free allow 10 messages a week?",
+    a: "The weekly allowance counts tasks, not messages. A file task counts toward the 10 and uses the single weekly file allowance.",
   },
   {
-    q: 'Is there a discount for annual payment?',
-    a: 'Yes — 25% off the monthly rate. Pro is €899 / year (vs €1188 at €99 × 12). Plus is €2699 / year (vs €3588 at €299 × 12).',
+    q: "Does Plus include Digital Experts or API access?",
+    a: "Neither comes automatically with Plus. The expert directory reflects personal and organization permissions. API access depends on the interfaces, keys and gateway enabled for your account.",
   },
   {
-    q: 'Does Plus include Cortex Chat?',
-    a: 'Yes. Plus includes everything in Pro (Chat, 14 databases, conversation memory) plus Cortex Cowork and Cortex Dispatch (mobile hand-off to your desktop Cowork).',
+    q: "Why can I see a dataset name but no GWP100 result?",
+    a: "Search can show metadata such as the source and version without permission to view restricted values. Where single-record access is available, you must confirm access to that record. Buying credits alone does not grant access.",
   },
   {
-    q: 'What about team or enterprise plans?',
-    a: 'Team and enterprise configurations exist and are provisioned by the HiQ team directly. Contact info@hiqlcd.com to discuss.',
+    q: "Can I export a record if I can see its value?",
+    a: "Viewing a GWP100 result and exporting data require separate permissions. Access to one result does not grant access to the inventory or the full database.",
   },
 ];
 ---
 
 <BaseLayout title={title} description={description} jsonLd={faqLd(faqs)}>
-
-  <!-- Hero -->
   <section class="relative">
     <div class="container-page pt-14 md:pt-20 pb-14">
       <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">Pricing</p>
+        <p class="eyebrow">International pricing · EUR</p>
         <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
       </div>
       <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
-        Three plans. <span style="color: var(--ink-faint);">Start free.</span>
+        Cortex Chat plans
       </h1>
       <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Free, Pro, and Plus. A clear line on what Cowork requires, and which databases are licensed separately.
+        Start with 10 tasks a week on Free. Pro and Plus raise your Chat allowance. Commercial database licenses are separate.
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
-        <a href="#plans" class="ticket">See plans <span aria-hidden="true">↓</span></a>
-        <a href="/chat" class="ticket-ghost">Try free</a>
+        <a href="#plans" class="ticket">Compare plans</a>
+        <a href="/chat" class="ticket-ghost">Try Chat free</a>
       </div>
     </div>
   </section>
 
-  <!-- §I Plan grid -->
   <section id="plans" class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Plans" numeral="I" title="Self-serve. Cancel any time." />
-      <p class="max-w-2xl font-serif" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        Three tiers. Self-serve via Desktop Settings → Billing. Cancel any time through the billing portal.
-      </p>
-
+      <SectionMark kicker="Chat usage" numeral="I" title="International site prices in euros" />
       <div class="mt-10 grid gap-px overflow-hidden border border-rule md:grid-cols-3" style="background: var(--rule);">
         {plans.map((p) => (
-          <article class="p-7 md:p-8" style={`background: var(--paper); ${p.highlight ? 'border-top: 3px solid var(--shell);' : ''}`}>
+          <article class="p-7 md:p-8" style={`background: var(--paper); ${p.name === 'Pro' ? 'border-top: 3px solid var(--shell);' : ''}`}>
             <div class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 36; font-size: 1.5rem; line-height: 1.05; color: var(--ink);">{p.name}</div>
             <div class="mt-3">
               <span class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 60; font-size: 2.4rem; line-height: 1; color: var(--shell);">{p.price}</span>
               {p.period && <span class="ml-1 font-serif" style="font-size: 0.9rem; color: var(--ink-mute);">{p.period}</span>}
             </div>
-            <ul class="mt-7 space-y-3 font-serif" style="font-size: 0.92rem; line-height: 1.5; font-variation-settings: 'opsz' 16;">
-              {p.items.map(([label, val]) => (
-                <li class="grid grid-cols-[1fr_auto] gap-3">
-                  <span style="color: var(--ink-mute);">{label}</span>
-                  <span style={`color: ${val === '—' ? 'var(--ink-faint)' : 'var(--ink)'}; font-variant-numeric: tabular-nums;`}>{val}</span>
-                </li>
-              ))}
-            </ul>
+            {p.annual && <p class="mt-2 font-serif">{p.annual}</p>}
+            <p class="mt-7 font-serif" style="line-height: 1.5;">{p.usage}</p>
           </article>
         ))}
       </div>
-
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 0.95rem; line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink-mute);">
-        Annual billing is 25% off the monthly rate — Pro €899 / year, Plus €2699 / year. Prior-period proration applies when upgrading mid-cycle.
-      </p>
     </div>
   </section>
 
-  <!-- §II What each tier includes -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="What each tier includes" numeral="II" title="Plain numbers." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          <strong style="font-weight: 500;">Free</strong> is the way in. A handful of queries to feel what Cortex Chat does — ask a methodology question, look up one material, see how a candidate is sourced. Not sized for ongoing LCA work. No credit card required.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Pro</strong> (€99 / month) is the working tier for individual LCA practitioners. Search runs across all fourteen databases — the free reference sources return full data; commercial ones (Ecoinvent, CarbonMinds, HiQLCD, HiQLCD-AL, Agri-footprint) return discovery results until licensed (see Database licensing below). Conversation memory persists across sessions and syncs across devices. Pro does not include Cortex Cowork — Chat is the surface.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Plus</strong> (€299 / month) is for project work. Adds Cortex Cowork: the desktop agent that reads and writes files on your machine, runs multi-step workflows, and loads skills from the marketplace. Cowork sessions stay on the same machine as the desktop app; the agent never runs on a remote server. Plus also unlocks <strong style="font-weight: 500;">Cortex Dispatch</strong> — hand a task off from your phone, watch it run on your desktop Cowork.
-        </p>
+      <SectionMark kicker="Data access" numeral="II" title="What does a database license cover?" />
+      <div class="max-w-3xl space-y-5 font-serif" style="line-height: 1.65;">
+        <p>The Chat catalog lists 19 sources: 8 commercial and 11 public. Each source sets its own terms. Access on the international site and the China site is granted separately. Changing the language does not switch regions.</p>
+        <p>For HiQ databases such as HiQLCD, request a quote. For eligible third-party databases, you can buy a license through Cortex or ask sales to activate a license you bought directly from the provider. Bring proof of purchase.</p>
+        <p><strong>€500</strong> is the international activation fee for an existing third-party commercial license only. It does not buy the database. Sales can confirm eligibility by database, territory and license scope.</p>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="https://hiq.earth" class="ticket">Contact HiQ sales</a>
+        <a href="/guides/database-licensing" class="ticket-ghost">Check data permissions</a>
       </div>
     </div>
   </section>
 
-  <!-- §III Database licensing -->
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="A necessary clarification" numeral="III" title="Database licensing." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          The subscription buys the software and search across all fourteen databases. It does not buy the database content. Two separate purchases.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Free out of the box:</strong> the public reference databases — EF, Tiangong, World Steel, USDA, EXIOBASE, OZLCI, NEEDS, BAFU, AusLCI. Query them on any paid plan, no extra license.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Commercial databases are licensed separately — including HiQ's own.</strong> HiQLCD and HiQLCD-AL are purchased from HiQ-AI. Ecoinvent, CarbonMinds, and Agri-footprint are third-party. None is bundled into the subscription; each is a paid authorization on top.
-        </p>
-        <p>
-          For a third-party database, two routes. <strong style="font-weight: 500;">Buy the authorization through Cortex</strong> — it unlocks on your account at sign-in. Or <strong style="font-weight: 500;">activate a license you already hold</strong> — send proof of purchase, pay a flat <strong style="font-weight: 500;">€500</strong> activation fee, and the same dataset opens on the Cortex side. The €500 activates a license you bought elsewhere; it is not the database's price.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Without authorization — you can still discover.</strong> Cortex returns the dataset name, source, version, region, system model, and a link to the original record. The numbers stay withheld until access exists. Cortex never substitutes a literature estimate or a model-generated value to fill the gap.
-        </p>
-        <p>
-          Database pricing is quoted per database. <a href="mailto:lizj@hiqlcd.com" style="color: var(--shell);">lizj@hiqlcd.com</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §IV API access -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="API access" numeral="IV" title="For integrators." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Developers integrating Cortex into external tools access the platform via <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">x.hiqlcd.com/api/cortex/*</code> with an API key. Capacity is sized to the integration; ranges from individual exploration to high-throughput backend pipelines.
-        </p>
-        <p>
-          Pricing is tailored to the use case. To apply: <a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §V FAQ -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Common questions" numeral="V" title="" />
+      <SectionMark kicker="FAQ" numeral="III" title="What comes with a plan?" />
       <div class="max-w-3xl space-y-7 font-serif" style="font-size: 1.02rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
         {faqs.map((f) => (
           <div>
@@ -198,21 +115,9 @@ const faqs = [
           </div>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        Start with one question.
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Free is the way to feel out the product — a handful of queries on the house. For ongoing LCA work, Pro is the entry point. No credit card required to begin.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/chat" class="ticket">Try free <span aria-hidden="true">→</span></a>
-        <a href="mailto:info@hiqlcd.com" class="ticket-ghost">Contact for API access</a>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/product/experts" class="ticket">Explore digital experts</a>
+        <a href="/docs#api" class="ticket-ghost">Check API access</a>
       </div>
     </div>
   </section>

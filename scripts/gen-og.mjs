@@ -24,19 +24,19 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
 
   <!-- eyebrow -->
   <text x="96" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="26"
-        letter-spacing="3" fill="${shell}">HiQ CORTEX · AN LCA WORKBENCH</text>
+        letter-spacing="3" fill="${shell}">HiQ CORTEX · BY HiQ-AI</text>
 
   <!-- headline -->
   <text x="92" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="76"
         font-weight="400" fill="${ink}">An <tspan font-style="italic" fill="${shell}">LCA workbench</tspan></text>
   <text x="92" y="358" font-family="Georgia, 'Times New Roman', serif" font-size="76"
-        font-weight="400" fill="${ink}">you can defend,</text>
+        font-weight="400" fill="${ink}">for background data</text>
   <text x="92" y="446" font-family="Georgia, 'Times New Roman', serif" font-size="76"
-        font-weight="400" fill="${inkFaint}">line by line.</text>
+        font-weight="400" fill="${inkFaint}">and report review.</text>
 
   <!-- footer -->
   <text x="96" y="528" font-family="Georgia, 'Times New Roman', serif" font-size="27"
-        fill="${inkMute}">openLCA · brightway · 积木LCA · full reasoning chain</text>
+        fill="${inkMute}">Cortex Chat · Digital Experts · CLI &amp; Integrations</text>
   <text x="1104" y="528" text-anchor="end" font-family="Georgia, serif" font-size="28"
         letter-spacing="1" fill="${shell}">cortex.hiq.earth</text>
 </svg>`;

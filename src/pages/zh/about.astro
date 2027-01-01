@@ -4,9 +4,8 @@ import SnailGlyph from '@/components/SnailGlyph.astro';
 import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = '关于 — HiQ Cortex';
-const description =
-  'HiQ Cortex 是为 LCA 专门构建的 AI 工作台，由 HiQ-AI 出品。我们为什么做了它，以及为什么吉祥物是一只蜗牛。';
+const title = "关于 HiQ Cortex · HiQ-AI";
+const description = "HiQ-AI 为什么把 LCA 工作台取名为 Cortex，又为什么选了蜗牛？从一张铝板的采购单说起。";
 ---
 
 <BaseLayout title={title} description={description} locale="zh">
@@ -17,11 +16,11 @@ const description =
         <p class="eyebrow">关于 · HiQ Cortex</p>
         <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
       </div>
-      <h1 class="font-display" style="font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.15; letter-spacing: -0.015em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
-        HiQ-AI，以及我们为什么做了 Cortex。
+      <h1 class="font-display" style="font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
+        有意慢一点。
       </h1>
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.75; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Cortex 是为 LCA 专门构建的 AI 工作台——连接权威数据库、驱动从业者已在使用的专业软件，把多年专家判断压缩进一次对话，同时保留每一步可被追溯、可被质疑的完整链路。
+      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.22rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
+        我们在 HiQ-AI 开发 LCA 工作台 HiQ Cortex，源于一个常见的追问：为什么选这条数据？
       </p>
     </div>
   </section>
@@ -32,14 +31,14 @@ const description =
         <div style="color: var(--ink);">
           <SnailGlyph class="w-full max-w-sm" />
           <p class="margin-note mt-6">
-            HiQ-AI 维护 <em>HiQLCD</em>，一个以中国为重心的 LCA 排放数据库。Cortex 连接它以及另外 13 个已索引的数据库——通过一次对话即可访问。
+            工作台上的蜗牛。它背着的壳，代表一项结果要随身带着的依据。
           </p>
         </div>
 
         <div class="max-w-2xl">
-          <SectionMark kicker="HiQ-AI" numeral="I" title="一段话讲清楚 HiQ-AI。" />
-          <p class="font-serif" style="font-size: 1.08rem; line-height: 1.95; font-variation-settings: 'opsz' 20; color: var(--ink);">
-            HiQ-AI 是一家上海注册的技术公司，专注生命周期评价领域的数据基础设施与分析工具。我们维护 <strong style="font-weight: 500;">HiQLCD</strong>——一个覆盖原材料、工艺过程与供应链替代值的结构化 LCA 排放数据库。我们在它之上构建了两个产品：<a href="/zh/product/chat">Cortex Chat</a>，面向 LCA 从业者的对话式检索与推理界面；<a href="/zh/product/cowork">Cortex Cowork</a>，在本地管理多项目 LCA 工作流的桌面 Agent。两个产品的主要用户是独立 LCA 顾问与企业可持续发展团队，场景涵盖 CBAM 申报、EPD 报告与范围三碳盘查。
+          <SectionMark kicker="公司与数据" numeral="I" title="HiQ-AI 与 HiQLCD" />
+          <p class="font-serif" style="font-size: 1.1rem; line-height: 1.7; font-variation-settings: 'opsz' 20; color: var(--ink);">
+            我们开发 HiQ Cortex，也维护商业数据库 <strong>HiQLCD</strong>。数据库里写明的一道道工序，到了采购单上，可能只剩一个零件编号。
           </p>
         </div>
       </div>
@@ -48,20 +47,20 @@ const description =
 
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="为什么我们做了它" numeral="II" title="瓶颈从来不是数据。" />
+      <SectionMark kicker="名字的来历" numeral="II" title="一张铝板，算到哪一步？" />
 
-      <div class="max-w-3xl space-y-6 font-serif" style="font-size: 1.06rem; line-height: 1.95; font-variation-settings: 'opsz' 20; color: var(--ink);">
+      <div class="max-w-3xl space-y-6 font-serif" style="font-size: 1.08rem; line-height: 1.7; font-variation-settings: 'opsz' 20; color: var(--ink);">
         <p>
-          全球可用的生命周期清单数据库累计已有数百万条记录。每个有 Ecoinvent 授权的从业者手上的数据，早就超过任何单个项目所需的量。瓶颈在<em>谁来读懂这个问题</em>——数据从来够。
+          举个例子。采购单上写着“铝板”，采购员知道该订什么货。做 LCA 的人读到这里，还想知道一件事：选中的那条数据，算到铝锭，还是已经算到了轧成板材这一步？
         </p>
         <p>
-          三十年来，每一个 LCA 项目的工作量分配大致相同：六七成是数据工作——收集、翻译、匹配、确认代理值——两三成才是建模与报告。数据工作是一直依赖专家经验的那部分，耗时、昂贵，难以复制，且几乎不可能在事后被完整审计。
+          假设清单里已经单列了轧制工序，再选一条包含同一工序的板材数据，轧制就算了两遍。换成铝锭数据也得查，从铸锭到轧制之间有没有漏掉工序。两次检索，用的关键词都可以是“铝”。
         </p>
         <p>
-          CBAM、EU CPR、范围三——每一条新规范增加的是数据工作，不是建模工作。
+          Cortex 这个名字取自大脑皮层。薄薄一层皮层，把感官输入、记忆和语言联系起来。我们喜欢这个比喻。要回答铝板的问题，线索已经有了，只是分散在采购单、工艺说明和建模人的记忆里。
         </p>
         <p>
-          Cortex 是我们对这件事的回答——把<em>理解问题 → 检索候选 → 交叉验证 → 给出可追溯答案</em>这条链路，压缩进一次自然语言对话，而不跳过任何一个让答案值得信任的步骤。
+          在 <a href="/zh/product/chat">Cortex Chat</a> 里，你可以说清工厂买的是什么，清单已经列了哪些工序，再对照候选数据的地区、工艺、版本和系统模型。如果看完仍不清楚轧制算在哪里，就把这个问题带回去问供应商或数据提供方。
         </p>
       </div>
 
@@ -69,7 +68,7 @@ const description =
 
       <blockquote class="mx-auto max-w-3xl text-center">
         <p class="pullquote">
-          AI 不替代 LCA 专家。它让专家的判断得以倍增。
+          在清单边上留一句“轧制算在哪儿了？”，下次复核时就知道该查哪一项。
         </p>
       </blockquote>
     </div>
@@ -77,50 +76,47 @@ const description =
 
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="为什么是蜗牛" numeral="III" title="我们选了火箭的反面。" />
+      <SectionMark kicker="工作台上的蜗牛" numeral="III" title="为什么选蜗牛？" />
 
-      <div class="max-w-3xl space-y-6 font-serif" style="font-size: 1.06rem; line-height: 1.95; font-variation-settings: 'opsz' 20; color: var(--ink);">
+      <div class="max-w-3xl space-y-6 font-serif" style="font-size: 1.08rem; line-height: 1.7; font-variation-settings: 'opsz' 20; color: var(--ink);">
         <p>
-          给 Cortex 选外形时，我们刻意挑了一个跟行业本能相反的符号。
+          给 Cortex 选形象时，我们想到的是检索结束的那一刻。屏幕上好几条名字都像，鼠标已经挪到其中一行。这时候，值得慢一点。
         </p>
         <p>
-          行业里的 AI 形象通常是闪电、火箭、神经元——快、强、无所不知。但 LCA 不是这种行业。一份 CBAM 申报背后，是几周的系统边界辩论、BOM 拆解、在十几个数据库之间的判断取舍。每一步都要能被审计、被质疑、被追溯。客户真正要的是"答得对，而且能说清为什么这么答"。
-        </p>
-        <p>
-          蜗牛是这件事的形状。所以我们选了蜗牛。
+          雨后看一只蜗牛爬过石板，能看见它停在哪里，背着什么，还能看出它刚才走过的路。接手一份研究的人也需要这些线索。
         </p>
       </div>
 
       <Asterism />
 
       <div class="grid gap-10 md:grid-cols-3 mt-6">
-        <article class="font-serif" style="line-height: 1.85; font-variation-settings: 'opsz' 18; color: var(--ink);">
+        <article class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
           <div class="eyebrow mb-3" style="color: var(--shell);">慢</div>
           <p>
-            "慢"在营销上是逆风。同行卖的是"快"。我们卖的是相反的那一面——而且把它当承诺，不是当短板。慢不在系统响应，慢在工作纪律：那场不会被跳过的边界讨论、那个不会被平均掉的代理值分歧、那个一次就答到位的核查员问题。检索可以快，推理必须慢。两者属于同一个工具。
+            先翻回清单，查轧制这一行的投入。进轧机的可能是板坯。知道这一步，就能缩小上游候选范围。
           </p>
           <p class="mt-4 font-display italic" style="color: var(--shell); font-variation-settings: 'SOFT' 60, 'opsz' 24; font-size: 1.05rem;">
-            慢，是我们能给出的最重要的承诺。
+            进轧机的是什么？
           </p>
         </article>
 
-        <article class="font-serif" style="line-height: 1.85; font-variation-settings: 'opsz' 18; color: var(--ink);">
+        <article class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
           <div class="eyebrow mb-3" style="color: var(--shell);">壳</div>
           <p>
-            蜗牛的壳同时是它的责任。它没法把家丢在身后。它去过的每一个地方，都带着同一副结构在背上。我们选壳，是因为 LCA 工作要求同样的姿态：来源、假设、代理值的注释、系统模型——这些就是答案的一部分，得跟数字一起到。一个不带这些一起到的数字，在任何能站住脚的意义上，都还没真正抵达。
+            选定数据后，把来源、版本和系统模型记在旁边。用了别的地区做代理，就趁还记得，写下选它的理由。
           </p>
           <p class="mt-4 font-serif italic" style="font-variation-settings: 'opsz' 14; color: var(--ink-mute); font-size: 0.96rem;">
-            壳是答案的责任本身——不是它的包装。
+            哪一点是假设？
           </p>
         </article>
 
-        <article class="font-serif" style="line-height: 1.85; font-variation-settings: 'opsz' 18; color: var(--ink);">
+        <article class="font-serif" style="line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
           <div class="eyebrow mb-3" style="color: var(--shell);">痕</div>
           <p>
-            我们把"痕"选作第三个意象，是因为那是蜗牛身上唯一让外人能看见的部分。蜗牛的痕迹是公开的。任何人都能沿着它走，正反方向都行，无须许可。这就是我们觉得 Cortex 该交付的东西：一条穿过工作的路径——可被你的核查员、下个季度接手项目的同事、2027 年回头要为 2024 年那次申报辩护的未来的你，逐步走完。痕迹比留下它的人活得更久。
+            复核时，沿着注记找回底稿。审核报告时，<a href="/zh/product/experts">沈清言</a>也能指出相关页码或表格。受限数据仍要凭许可查看，有了出处，就知道该申请查哪一条。
           </p>
           <p class="mt-4 font-serif italic" style="font-variation-settings: 'opsz' 14; color: var(--ink-mute); font-size: 0.96rem;">
-            痕迹比对话本身活得更久。这是设计的本意。
+            下一位读者去哪儿核对？
           </p>
         </article>
       </div>
@@ -129,20 +125,19 @@ const description =
 
   <section class="border-t border-rule">
     <div class="container-prose py-24 text-center">
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; letter-spacing: -0.01em;">
-        联系我们。
+      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.02; letter-spacing: -0.02em;">
+        联系 HiQ-AI
       </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.75; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Cortex 相关咨询、API 接入、集成合作。
+      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
+        写下材料名称和拿不准的工艺边界就好。来信请略去客户名称，不要附上保密文件。
       </p>
       <div class="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-4 font-serif" style="font-size: 0.98rem; font-variation-settings: 'opsz' 18;">
-        <a href="mailto:info@hiqlcd.com" class="ticket">info@hiqlcd.com</a>
+        <a href="mailto:info@hiqlcd.com" class="ticket">发邮件给我们</a>
       </div>
       <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-serif" style="color: var(--ink-mute); font-variation-settings: 'opsz' 14;">
-        <a href="/zh/docs" style="color: var(--ink-mute);">API 文档</a>
-        <a href="https://hiq.earth" style="color: var(--ink-mute);">HiQ-AI 总站</a>
+        <a href="/zh/docs" style="color: var(--ink-mute);">CLI 与集成</a>
+        <a href="https://hiq.earth" style="color: var(--ink-mute);">HiQ-AI</a>
         <a href="https://hiqlcd.com" style="color: var(--ink-mute);">HiQLCD 数据平台</a>
-        <a href="https://github.com/HiQ-AI/cortex-desktop" style="color: var(--ink-mute);">github · cortex-desktop</a>
       </div>
     </div>
   </section>

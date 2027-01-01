@@ -1,45 +1,17 @@
 ---
-title: Running a calculation
-description: From BOM to impact assessment in Cowork, in the engine you already use.
+title: Calculations in older projects
+description: Identify the engine and inputs behind a saved Cowork result.
 section: Workflows
 order: 1
 locale: en
 ---
 
-import Screencast from '@/components/Screencast.astro';
-import { calcPcfEn } from '@/data/demos';
+## Identify the original engine
 
-Cortex does not replace your calculation engine. It operates one. Cowork handles the upstream work — reading the BOM, matching background data, flagging gaps — and then runs the product system and impact assessment in the engine you already use. This is a Cowork workflow, so it needs the Plus plan.
+Cowork used a connector to operate openLCA and called brightway through local Python. The jimuLCA connector has been retired. The calculation ran in the engine.
 
-## Engines Cortex connects to
+## Check a saved result
 
-- **openLCA**
-- **brightway**
-- **积木LCA (jimuLCA)**
+Look for the original model, database version and impact assessment method. Compare the units in the engine output with those in the report. If an input needs correction, rerun the model in the appropriate engine.
 
-Connect one, and your engine holds the model while Cowork does the driving: matching datasets, assembling the product system, running the impact assessment, reading the results back. The model stays in your engine — Cortex does not hold a copy.
-
-SimaPro, GaBi, and others are not connected today. If your work lives in one of them and you want it supported, we want to talk: [info@hiqlcd.com](mailto:info@hiqlcd.com).
-
-## The shape of a run
-
-1. **State the goal in plain language** — the product, the functional unit, the system boundary, the impact method. Cowork confirms these once and carries them forward across every session.
-2. **Match the background data** — Cowork searches across the databases, returns DQI-scored candidates per BOM row, and pauses where automation would break an audit: coverage gaps, proxy substitutions, large cross-database spread, restricted data without access.
-3. **Build the product system** — Cowork assembles flows and process connections in your engine and resolves circular references.
-4. **Run the impact assessment** — the default is IPCC 2021 GWP100; other categories on request. Results come back as a contribution analysis — the top contributors by process and by flow, not a single number.
-
-## Watch it run
-
-<Screencast
-  project="304-bracket-pcf"
-  title="BOM → openLCA → LCIA"
-  steps={calcPcfEn}
-/>
-
-## What's recorded
-
-Every decision — the dataset chosen and why, each data gap, every proxy and its bias direction — is written to an append-only project log. An auditor asking "where did this number come from?" reads the log, not your memory.
-
-## Before you start
-
-Have your calculation engine installed and open on the same machine as Cowork. Then describe the goal, and let the run begin. For the data side first, see [Connecting a database](/guides/cowork/database-licensing).
+To compare background datasets, see the [Chat guide to search results](/guides/search-results). For historical desktop features, see the [Cowork archive](/product/cowork).

@@ -3,193 +3,110 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionMark from '@/components/SectionMark.astro';
 import { faqLd } from '@/lib/seo';
 
-const title = '定价 — HiQ Cortex';
-const description =
-  '三档方案。免费起步。Pro €99/月，Plus €299/月含 Cortex Cowork 桌面端。哪些数据库需单独授权、与 Cowork 开通条件一并说清楚。';
+const title = "Cortex Chat 定价 · HiQ Cortex";
+const description = "查看海外站 Free、Pro、Plus 的欧元标价和 Chat 用量差别，了解商业数据库、数字专家与 API 的授权方式。";
 
 const plans = [
   {
-    name: 'Free',
-    price: '€0',
-    period: '',
-    items: [
-      ['数据库检索',   '体验性查询'],
-      ['对话记忆',     '—'],
-      ['Cortex Cowork', '—'],
-      ['文件读写',     '—'],
-      ['技能市场',     '—'],
-      ['手机派活',     '—'],
-    ],
+    name: "Free",
+    price: "€0",
+    period: "",
+    annual: "",
+    usage: "每周 10 个任务，其中最多 1 个文件任务。",
   },
   {
-    name: 'Pro',
-    price: '€99',
-    period: '/月 · 或 €899/年（25% off）',
-    items: [
-      ['数据库检索',   '14 个 LCA 数据库'],
-      ['对话记忆',     '是'],
-      ['Cortex Cowork', '—'],
-      ['文件读写',     '—'],
-      ['技能市场',     '—'],
-      ['手机派活',     '—'],
-    ],
+    name: "Pro",
+    price: "€99",
+    period: "/ 月",
+    annual: "或 €899 / 年",
+    usage: "用量高于 Free，适合经常比较数据集、回到项目续聊的用户。",
   },
   {
-    name: 'Plus',
-    price: '€299',
-    period: '/月 · 或 €2699/年（25% off）',
-    items: [
-      ['数据库检索',   '14 个 LCA 数据库'],
-      ['对话记忆',     '是'],
-      ['Cortex Cowork', '是'],
-      ['文件读写',     '是'],
-      ['技能市场',     '是'],
-      ['手机派活',     '是'],
-    ],
-    highlight: true,
+    name: "Plus",
+    price: "€299",
+    period: "/ 月",
+    annual: "或 €2,699 / 年",
+    usage: "Chat 用量高于 Pro。",
   },
 ];
 
 const faqs = [
   {
-    q: '订阅可以取消吗？',
-    a: '可以。通过 Desktop 设置 → 账单 → 管理订阅，进入客户账单门户自助取消。当前计费周期结束后，方案自动恢复为 Free。',
+    q: "Free 每周只能发 10 条消息吗？",
+    a: "额度按任务计，不按消息条数计。文件任务占用每周 10 个任务中的 1 个，当周最多用 1 次。",
   },
   {
-    q: '年付有折扣吗？',
-    a: '有——按月费 75 折。Pro €899/年（对比 €99 × 12 = €1188）；Plus €2699/年（对比 €299 × 12 = €3588）。',
+    q: "买了 Plus 就能使用数字专家和 API 吗？",
+    a: "这两项都需另行授权。专家目录按个人和组织权限显示。API 接入取决于已开通的接口、密钥和网关范围。",
   },
   {
-    q: 'Plus 包含 Cortex Chat 吗？',
-    a: '包含。Plus 涵盖 Pro 的全部内容（Chat、14 个数据库、对话记忆），并在此基础上增加 Cortex Cowork 与 Cortex Dispatch（手机派活给桌面 Cowork）。',
+    q: "为什么能查到数据集名称，却看不到 GWP100 数值？",
+    a: "未获数值授权时，仍可能看到来源、版本等元数据。支持单条购买的记录需你明确确认，充值不会自动开通。",
   },
   {
-    q: '有团队版或企业方案吗？',
-    a: '有。团队和企业配置由 HiQ 团队直接开通。请发邮件至 info@hiqlcd.com 洽谈。',
+    q: "能查看数值就能导出数据吗？",
+    a: "查看数值和导出数据分别授权。获得单条 GWP100 数值的查看权，不代表可以获取清单或下载整库。",
   },
 ];
 ---
 
 <BaseLayout title={title} description={description} locale="zh" jsonLd={faqLd(faqs)}>
-
-  <!-- Hero -->
   <section class="relative">
     <div class="container-page pt-14 md:pt-20 pb-14">
       <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">定价</p>
+        <p class="eyebrow">海外站定价 · 欧元</p>
         <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
       </div>
       <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
-        三档方案。<span style="color: var(--ink-faint);">免费起步。</span>
+        Cortex Chat 订阅方案
       </h1>
       <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Free、Pro、Plus 三档。Cowork 开通条件、哪些数据库需单独授权——逐项说明，不留模糊空间。
+        Free 每周可用 10 个任务。Pro、Plus 用量依次增加，商业数据库另行授权。
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
-        <a href="#plans" class="ticket">查看方案 <span aria-hidden="true">↓</span></a>
-        <a href="/chat" class="ticket-ghost">免费试用</a>
+        <a href="#plans" class="ticket">比较方案</a>
+        <a href="/chat" class="ticket-ghost">免费试用 Chat</a>
       </div>
     </div>
   </section>
 
-  <!-- §I Plan grid -->
   <section id="plans" class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="方案" numeral="I" title="自助开通。随时取消。" />
-      <p class="max-w-2xl font-serif" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        三档方案。通过 Desktop 设置 → 账单自助开通，随时经账单门户取消。
-      </p>
-
+      <SectionMark kicker="Chat 用量" numeral="I" title="海外站欧元价格" />
       <div class="mt-10 grid gap-px overflow-hidden border border-rule md:grid-cols-3" style="background: var(--rule);">
         {plans.map((p) => (
-          <article class="p-7 md:p-8" style={`background: var(--paper); ${p.highlight ? 'border-top: 3px solid var(--shell);' : ''}`}>
+          <article class="p-7 md:p-8" style={`background: var(--paper); ${p.name === 'Pro' ? 'border-top: 3px solid var(--shell);' : ''}`}>
             <div class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 36; font-size: 1.5rem; line-height: 1.05; color: var(--ink);">{p.name}</div>
             <div class="mt-3">
               <span class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 60; font-size: 2.4rem; line-height: 1; color: var(--shell);">{p.price}</span>
               {p.period && <span class="ml-1 font-serif" style="font-size: 0.9rem; color: var(--ink-mute);">{p.period}</span>}
             </div>
-            <ul class="mt-7 space-y-3 font-serif" style="font-size: 0.92rem; line-height: 1.5; font-variation-settings: 'opsz' 16;">
-              {p.items.map(([label, val]) => (
-                <li class="grid grid-cols-[1fr_auto] gap-3">
-                  <span style="color: var(--ink-mute);">{label}</span>
-                  <span style={`color: ${val === '—' ? 'var(--ink-faint)' : 'var(--ink)'}; font-variant-numeric: tabular-nums;`}>{val}</span>
-                </li>
-              ))}
-            </ul>
+            {p.annual && <p class="mt-2 font-serif">{p.annual}</p>}
+            <p class="mt-7 font-serif" style="line-height: 1.5;">{p.usage}</p>
           </article>
         ))}
       </div>
-
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 0.95rem; line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink-mute);">
-        年付按月费 75 折——Pro €899/年，Plus €2699/年。升级方案时，当前周期已用天数按比例结算。
-      </p>
     </div>
   </section>
 
-  <!-- §II What each tier includes -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="各档包含内容" numeral="II" title="数字说话。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          <strong style="font-weight: 500;">Free</strong> 是入口。几次查询感受 Cortex Chat 怎么用——问一个方法论问题、查一个材料、看一条候选数据是怎么溯源的。不为持续 LCA 工作设计。无需信用卡即可开始。
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Pro</strong>（€99/月）是 LCA 从业者的日常工作档。检索覆盖全部 14 个数据库——免费参考库返回完整数据，商业库（Ecoinvent、CarbonMinds、HiQLCD、HiQLCD-AL、Agri-footprint）在授权前返回检索发现（见下文「数据库授权」）。对话记忆跨会话持久保存，并跨设备同步。Pro 不含 Cortex Cowork，交互界面为 Chat。
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Plus</strong>（€299/月）面向项目工作。在 Pro 基础上增加 Cortex Cowork 桌面端：本机运行的 agent，可读写文件、执行多步骤工作流、从技能市场加载技能。Cowork 会话在本地运行，agent 与桌面应用运行在同一台机器上，不经远程服务器。Plus 同时开通 <strong style="font-weight: 500;">Cortex Dispatch</strong>——手机派活，桌面 Cowork 跑给你看。
-        </p>
+      <SectionMark kicker="数据许可" numeral="II" title="数据库许可怎么开通？" />
+      <div class="max-w-3xl space-y-5 font-serif" style="line-height: 1.65;">
+        <p>Chat 目录收录 19 个来源：8 个商业、11 个公开。各来源有各自的使用条款。海外站和国内站分别授权，切换语言不会改变授权区域。</p>
+        <p>HiQLCD 等自有商业库可向 HiQ 询价。适用的第三方商业库可经 Cortex 购买许可。已向供应商直购的，可凭购买凭证联系销售办理激活。</p>
+        <p>海外站的 <strong>€500</strong> 仅为已有第三方商业许可的激活费，不含数据库许可费。适用库、地域和授权范围请与销售确认。</p>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="https://hiq.earth" class="ticket">前往官网联系销售</a>
+        <a href="/zh/guides/database-licensing" class="ticket-ghost">查看数据权限</a>
       </div>
     </div>
   </section>
 
-  <!-- §III Database licensing -->
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="必要说明" numeral="III" title="数据库授权。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.85; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          订阅买的是软件，以及对全部 14 个数据库的检索能力——不包含数据库内容本身。两笔独立的支出。
-        </p>
-        <p>
-          <strong style="font-weight: 500;">开箱即用的免费数据库：</strong>公开参考库——EF、天工、WorldSteel、USDA、EXIOBASE、OZLCI、NEEDS、BAFU、AusLCI。任意付费档都可直接检索，无需额外授权。
-        </p>
-        <p>
-          <strong style="font-weight: 500;">商业数据库单独授权——HiQ 自有库也不例外。</strong>HiQLCD 与 HiQLCD-AL 向 HiQ-AI 购买；Ecoinvent、CarbonMinds、Agri-footprint 为第三方库。它们都不含在订阅内，是订阅之上的一笔付费授权。
-        </p>
-        <p>
-          第三方库有两条路径。<strong style="font-weight: 500;">在 Cortex 内购买授权</strong>——登录后在账户上自动开通。或<strong style="font-weight: 500;">激活你已持有的授权</strong>——提交购买凭证，支付一次性 <strong style="font-weight: 500;">€500</strong> 激活费，同一数据集即在 Cortex 侧打开。€500 激活的是你在别处买到的授权，不是数据库本身的价格。
-        </p>
-        <p>
-          <strong style="font-weight: 500;">没有授权——仍可检索发现。</strong>Cortex 返回数据集名称、来源、版本、地区、系统模型，以及指向源记录的链接。数值在获得访问权前保持隐藏。Cortex 从不以文献估算或模型生成的数字填补缺口。
-        </p>
-        <p>
-          数据库价格按库报价。<a href="mailto:lizj@hiqlcd.com" style="color: var(--shell);">lizj@hiqlcd.com</a>。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §IV API 接入 -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="API 接入" numeral="IV" title="面向集成方。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          开发者将 Cortex 集成至外部工具时，通过 <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">x.hiqlcd.com/api/cortex/*</code> 加 API key 接入平台。容量按集成场景分配——从个人探索到高吞吐后端管线均可。
-        </p>
-        <p>
-          定价按使用场景定制。申请接入：<a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a>。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §V FAQ -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="常见问题" numeral="V" title="" />
+      <SectionMark kicker="常见问题" numeral="III" title="订阅包含哪些权限？" />
       <div class="max-w-3xl space-y-7 font-serif" style="font-size: 1.02rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
         {faqs.map((f) => (
           <div>
@@ -198,21 +115,9 @@ const faqs = [
           </div>
         ))}
       </div>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        从一个问题开始。
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Free 用来感受产品——几次查询试试看 Cortex 怎么用。日常 LCA 工作请从 Pro 起步。无需信用卡即可开始。
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/chat" class="ticket">免费试用 <span aria-hidden="true">→</span></a>
-        <a href="mailto:info@hiqlcd.com" class="ticket-ghost">API 接入咨询</a>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/zh/product/experts" class="ticket">查看数字专家</a>
+        <a href="/zh/docs#api" class="ticket-ghost">查看 API 接入</a>
       </div>
     </div>
   </section>

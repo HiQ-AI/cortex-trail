@@ -1,413 +1,73 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import DownloadButtons from '@/components/DownloadButtons.astro';
 import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'Cortex Cowork — HiQ Cortex';
-const description =
-  'Your files. Your machine. Your audit trail. The desktop agent for LCA projects that span weeks — reads BOMs, runs the calculation in openLCA, brightway, or 积木LCA, writes every decision into a versionable audit log.';
-
-const platforms = [
-  { name: 'macOS',   detail: '.dmg — Apple Silicon (arm64)', note: 'Gatekeeper: System Settings → Privacy & Security → Open Anyway on first launch.' },
-  { name: 'Windows', detail: '.exe installer',               note: 'Requires Git for Windows. App auto-detects system Git on first launch.' },
-];
-
-const scenarios = [
-  {
-    numeral: 'I',
-    label: 'BOM processing',
-    before: 'Open Excel. Query databases one by one. Log results manually. Reconcile across tabs.',
-    after:  'Upload the BOM. Cowork reads the file from disk, runs cross-database matching across fourteen LCA databases in parallel per row, flags rows where no confident match exists, and writes results back into a new Excel workbook — row by row, with every match sourced.',
-    detail: 'Each row in the Results sheet carries: matched dataset name (hyperlinked to the source record at hiqlcd.com), unit, region, GWP100 value where licensed, a Licensed placeholder where the user lacks access, and proxy notes where a surrogate was used.',
-    proof:  'BOM.xlsx → parallel search → matched GWP100 · source · proxy notes per row',
-  },
-  {
-    numeral: 'II',
-    label: 'Scope 3 calculation',
-    before: 'Consult GHG Protocol documentation. Classify categories by hand. Collect emission factors separately.',
-    after:  'Provide the activity data file. Cowork classifies all 15 GHG Protocol Scope 3 categories, builds data-collection checklists, and runs the calculation with emission factors from the fourteen-database surface.',
-    detail: 'The output is a calculation file with category totals and factor sources. Category 1 (Purchased goods and services) is matched at the BOM-row level.',
-    proof:  'Activity data in → 15 categories · factor matching · calculation out',
-  },
-  {
-    numeral: 'III',
-    label: 'Run the calculation',
-    before: 'Build flows by hand. Match background datasets one at a time. Navigate the interface for every step.',
-    after:  'Describe the goal in plain language. Cowork matches background datasets, builds the product system, resolves circular references, and runs the calculation — in the engine you already use: openLCA, brightway, or 积木LCA.',
-    detail: "Cowork does not replace the calculation engine. It operates one. Connect openLCA, brightway, or 积木LCA; your engine holds the model, Cowork does the driving — matching datasets, assembling the product system, running the impact assessment, reading the results back. SimaPro, GaBi, and others are not connected today. If your work lives in one of them, we want to talk — write to info@hiqlcd.com.",
-    proof:  'goal in words → datasets matched → product system built → results back',
-  },
-  {
-    numeral: 'IV',
-    label: 'EPD data preparation',
-    before: 'Pull LCIA indicator values from the modeling tool by hand. Assemble methodology documentation separately. Re-enter into the EPD authoring template.',
-    after:  'Cowork queries GWP100 and EN 15804+A2 multi-indicator results from the pre-computed matrix service, generates a methodology summary with matched datasets and proxy decisions, and produces a Markdown document the practitioner imports into their EPD authoring tool.',
-    detail: 'PCR selection, third-party verification, and formal EPD submission remain practitioner steps. Cowork provides the data layer and the methodology documentation — not the conformant EPD file.',
-    proof:  'LCIA indicators retrieved · methodology documented · practitioner assembles EPD',
-  },
-];
-
-const scheduleShapes = [
-  {
-    label: 'Standalone',
-    body: 'A schedule that belongs to no project. Useful for the kind of recurring task that crosses projects: every Monday at 09:00, sweep the EF 3.1 release feed and email the diff. Lives at the user level. Survives any project deletion.',
-  },
-  {
-    label: 'Project-bound',
-    body: 'A schedule attached to a specific project. Inherits the project\'s six-layer memory, its Cortex.md instructions, its wiki. Delete the project and the schedule goes with it. Use for: weekly EPD data-collection chase, monthly progress.md export to a .docx report for the client.',
-  },
-  {
-    label: 'Task-bound',
-    body: 'A schedule attached to one task inside a project. The binding is bidirectional: from the task, you see its schedule and run history; from the schedule, you jump to the originating task. When the task is marked done, the schedule ends. Useful for recurring sub-jobs that live inside a project\'s lifecycle — re-validate the supplier\'s BOM every Friday until the EPD ships.',
-  },
-];
-
-const memoryLayers = [
-  ['L1 User Profile',         'Role, preferred databases (HiQLCD, Ecoinvent), preferred impact method, report language, estimation policy', 'User via Settings'],
-  ['L2 Global Instructions',  'Rules that apply across all projects ("always cut-off system model," "output Chinese")',                       'User via Settings'],
-  ['L3 Auto-observation',     'Inferred preferences not yet confirmed by the user',                                                          'Quiet background observation'],
-  ['L4 Cortex.md',            'Functional unit, system boundary, methodology choices for this project. Travels with the project folder.',  'User + agent'],
-  ['L5 progress.md',          'Append-only audit trail: every decision, data gap, assumption, verification, challenge, milestone.',         'Agent via append-only tool only'],
-  ['L6 Project memory',       'AI-maintained knowledge files: verified dataset UUIDs, electricity grid factor notes, supplier-specific data.', 'Agent'],
-];
-
-const compare = [
-  ['Session history',         'Cloud-synced',                          'Local only'],
-  ['File access',             'No local files',                        'Full read/write'],
-  ['Script execution',        'Not available',                         'Local execution'],
-  ['LCA catalog search',      'Server-side',                           'Local filesystem, offline-capable'],
-  ['Skills system',           'Core search skills',                    'Full marketplace + custom + observer-sedimented'],
-  ['Audit trail',             'Conversation history',                  'L5 progress.md, append-only, versionable'],
-  ['Mobile hand-off',         'Not available',                         'Cortex Dispatch'],
-  ['Computer Use',            'Not available',                         '21 tools, macOS only'],
-  ['Best for',                'Quick queries, methodology Q&A',        'BOM matching, project work, EPD data prep'],
-];
+const description = 'Sales of the general edition of Cowork ended in September 2026. HiQ-AI paused desktop development, acceptance testing, packaging and releases on December 21, 2026.';
 ---
 
-<BaseLayout title={title} description={description}>
-
-  <!-- Hero -->
+<BaseLayout title="Cortex Cowork desktop archive · HiQ Cortex" description={description}>
   <section class="relative">
     <div class="container-page pt-14 md:pt-20 pb-14">
-      <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">Product · Cortex Cowork</p>
-        <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
-      </div>
-      <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">
-        Your files. Your machine. <em style="color: var(--shell); font-style: italic; font-variation-settings: 'SOFT' 80;">Your audit trail.</em>
+      <p class="eyebrow mb-10 border-b border-rule pb-4">Archive · Existing installations</p>
+      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">
+        Cortex Cowork desktop archive
       </h1>
       <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Cowork is a desktop agent for LCA projects that span weeks. It reads BOM files directly from disk, runs tools on your machine, and writes every decision into an append-only log that travels with the project folder.
+        {description}
       </p>
       <div class="mt-10 flex flex-wrap gap-4">
-        <DownloadButtons locale="en" />
-        <a href="#scenarios" class="ticket-ghost">See what it handles</a>
+        <a href="/guides/cowork" class="ticket">Read archived guides</a>
+        <a href="/product/chat" class="ticket-ghost">Explore Cortex Chat</a>
       </div>
     </div>
   </section>
 
-  <!-- §I Platforms -->
-  <section class="border-t border-rule">
-    <div class="container-page py-14 md:py-16">
-      <div class="eyebrow mb-3">Available on your machine</div>
-      <p class="max-w-2xl font-serif italic" style="font-size: 0.95rem; line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink-mute);">
-        Cortex Cowork ships as a native binary for macOS and Windows. <strong style="font-style: normal; color: var(--ink);">Computer Use is macOS only.</strong>
-      </p>
-      <div class="mt-8 grid gap-px overflow-hidden border border-rule md:grid-cols-2" style="background: var(--rule);">
-        {platforms.map((p) => (
-          <div class="p-6" style="background: var(--paper);">
-            <div class="flex items-baseline justify-between mb-2">
-              <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 24; font-size: 1.2rem;">{p.name}</h3>
-              <span class="font-mono uppercase" style="font-size: 0.62rem; letter-spacing: 0.14em; color: var(--shell);">live</span>
-            </div>
-            <p class="font-mono" style="font-size: 0.78rem; letter-spacing: 0.04em; color: var(--ink-mute);">{p.detail}</p>
-            {p.note && <p class="mt-3 font-serif italic" style="font-size: 0.85rem; line-height: 1.5; font-variation-settings: 'opsz' 14; color: var(--ink-faint);">{p.note}</p>}
-          </div>
-        ))}
+  <section id="scenarios" class="border-t border-rule" style="background: var(--paper-rim);">
+    <div class="container-page py-20 md:py-24">
+      <SectionMark kicker="Desktop workflows" numeral="I" title="What belonged to a Cowork project" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
+        <p>The features in an existing installation depend on the desktop version and the components installed. Existing Plus customers retain their prior Cowork permissions.</p>
+        <p><strong>Project folder.</strong> Cowork worked with local files across sessions. A workspace could include project instructions, a wiki, scripts and charts. When reviewing an old analysis, look for the input file and the script that produced the chart in the original project folder.</p>
+        <p><strong>Skills and plugins.</strong> The skills marketplace and custom skills supplied task instructions. Plugins connected tools to the desktop app. A skill listed in a project may have relied on a plugin installed on the original computer.</p>
+        <p><strong>Side Sessions.</strong> A separate conversation could hold a related question, such as why a particular dataset was used as a proxy. Check those conversations alongside the main project discussion.</p>
       </div>
     </div>
   </section>
 
-  <!-- §II Scenarios -->
-  <section id="scenarios" class="border-t border-rule">
-    <div class="container-page py-20 md:py-28">
-      <SectionMark kicker="What it handles" numeral="II" title="Four workflows Chat cannot run." />
-
-      <div class="mt-14 border-y border-rule">
-        {scenarios.map((s) => (
-          <article class="border-b border-rule last:border-b-0 py-12">
-            <div class="grid items-start gap-6 md:grid-cols-[4rem_minmax(0,_1fr)] md:gap-10">
-              <span class="font-display italic" style="color: var(--shell); font-variation-settings: 'SOFT' 40; font-size: clamp(1.5rem, 2.4vw, 1.9rem);">§ {s.numeral}</span>
-              <div>
-                <h3 class="font-display mb-5" style="font-variation-settings: 'SOFT' 40, 'opsz' 60; font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.1; letter-spacing: -0.015em; color: var(--ink);">{s.label}</h3>
-
-                <div class="grid gap-4 mb-6 md:grid-cols-[5rem_minmax(0,_1fr)] md:gap-6 max-w-3xl">
-                  <span class="eyebrow" style="color: var(--ink-faint);">Before</span>
-                  <p class="font-serif" style="line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.95rem;">{s.before}</p>
-                  <span class="eyebrow" style="color: var(--shell);">After</span>
-                  <p class="font-serif" style="line-height: 1.55; font-variation-settings: 'opsz' 16; color: var(--ink); font-size: 0.95rem; font-weight: 500;">{s.after}</p>
-                </div>
-
-                <p class="font-serif max-w-3xl" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 1rem;">{s.detail}</p>
-                <p class="mt-4 font-mono" style="font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-faint);">{s.proof}</p>
-              </div>
-            </div>
-          </article>
-        ))}
+  <section id="computer-use" class="border-t border-rule">
+    <div class="container-page py-20 md:py-24">
+      <SectionMark kicker="Computer Use · Dispatch" numeral="II" title="The desktop did the work" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
+        <p>Computer Use referred to actions in applications on the project computer. Dispatch let users send a task from a phone or the cloud to that desktop.</p>
+        <p>The desktop needed to be running to work on local files. Sending a task did not let the cloud continue editing those files after the computer shut down.</p>
       </div>
     </div>
   </section>
 
-  <!-- §III BOM deliverable -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="The BOM export" numeral="III" title="One workbook. Four sheets." />
+      <SectionMark kicker="Calculation history" numeral="III" title="The engine ran the model" />
       <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          A BOM matching session ends with a single <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">.xlsx</code> workbook. Four sheets, in this order:
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Summary</strong> — coverage at a glance: matched %, proxy %, gap %, totals by material category. <strong style="font-weight: 500;">Results</strong> — the main table; one row per BOM line, one column group per database, dataset cells hyperlinked to the source record on <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">hiqlcd.com</code>. <strong style="font-weight: 500;">Gaps</strong> — the unmatched and proxy rows, with the databases searched and the next action suggested. <strong style="font-weight: 500;">Methodology</strong> — run parameters and the fixed notes that let a reviewer reproduce the work (system model, GWP100 per IPCC AR6, proxy definition, the practitioner-review requirement).
-        </p>
-        <p>
-          For the field-level walkthrough — every column, every status icon, every <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">Δ%</code> rule — read <a href="/solutions/bom-matching" style="color: var(--shell);">/solutions/bom-matching</a>. This page tells you Cowork can produce the workbook. That page tells you exactly what is in it.
-        </p>
+        <p>Cowork used a connector to operate openLCA and called brightway through local Python. The jimuLCA connector has been retired.</p>
+        <p>To check a result, identify the engine and database version in the original project. The <a class="underline" href="/guides/cowork/running-a-calculation">calculation archive</a> explains what to look for.</p>
       </div>
     </div>
   </section>
 
-  <!-- §IV Six layers -->
   <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Six-layer memory" numeral="IV" title="Every Cowork session starts with six layers of context already loaded." />
-
-      <div class="mt-10 overflow-hidden border border-rule" style="background: var(--paper);">
-        <table class="w-full" style="border-collapse: collapse;">
-          <thead>
-            <tr style="background: var(--paper-rim);">
-              <th class="eyebrow text-left p-4 border-b border-rule">Layer</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">What it carries</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Who writes it</th>
-            </tr>
-          </thead>
-          <tbody class="font-serif" style="font-size: 0.9rem; line-height: 1.5; font-variation-settings: 'opsz' 16;">
-            {memoryLayers.map(([layer, what, who]) => (
-              <tr>
-                <td class="p-4 border-b border-rule" style="color: var(--shell); font-weight: 500;">{layer}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink);">{what}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink-mute);">{who}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="mt-10 max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          <strong style="font-weight: 500;">L5 is the audit trail.</strong> The agent cannot directly edit <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">progress.md</code>. Only a dedicated append-only tool is permitted — enforced at the system level, not by convention. Each entry carries a type (one of six: <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">decision</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">data_gap</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">assumption</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">verification</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">challenge</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">milestone</code>), a topic, a timestamped body, and an optional next step.
-        </p>
-        <p>
-          A BOM matching session produces entries like: <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">[decision]</code> — which dataset was chosen and why; <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">[data_gap]</code> — a material with no catalog match; <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.85em;">[assumption]</code> — the proxy used and its bias direction.
-        </p>
-      </div>
-
+    <div class="container-prose py-20 text-center">
       <Asterism />
-
-      <blockquote class="mx-auto max-w-3xl text-center">
-        <p class="pullquote">
-          An auditor asking "where did this GWP100 value come from?" reads <em style="color: var(--shell); font-style: italic;">progress.md</em>.
-        </p>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- §V Project wiki -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Project wiki" numeral="V" title="An entity graph for what this project knows." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Every Cowork project carries a wiki: a local database of structured <strong style="font-weight: 500;">entries</strong> — typed as <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">person</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">organization</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">dataset</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">artifact</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">concept</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">event</code>, and others — connected by typed <strong style="font-weight: 500;">relationships</strong> (<code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">uses</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">cites</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">part_of</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">created_by</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">describes</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">contradicts</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">supersedes</code>, and more). It is a graph the practitioner can query.
-        </p>
-        <p>
-          Two views ship in the desktop UI. <strong style="font-weight: 500;">List</strong> shows every entry with search and filter — open one, edit fields in the modal, save. <strong style="font-weight: 500;">Graph</strong> renders the same data as a force-directed graph: nodes float by type-color, edges show which materials share suppliers, which datasets keep getting picked for which rows, which decisions cite which sources. Drag a node to inspect its neighborhood.
-        </p>
-        <p>
-          A working example. Open <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">Hangzhou Metal Co.</code> — an <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">organization</code> node. <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">created_by</code> edges point to <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">304 stainless steel coil</code> and <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">316L</code>, the artifacts they supplied. Each artifact <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">cites</code> an ecoinvent dataset it was matched against, and <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">describes</code> a <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">concept</code> entry that records the APOS-over-cut-off decision the practitioner made for that row. When the same supplier shows up for a new project next month, the graph already knows who and what.
-        </p>
-        <p>
-          The wiki sits next to the other two project-memory shapes and does what they cannot. <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">progress.md</code> (L5) is an append-only timeline — it answers <em>when did we decide what</em>. The project-memory files (L6, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">Cortex.md</code> and friends) carry <em>what this project has learned</em> — verified datasets, recurring proxies, supplier specifics. The wiki is structured — it answers <em>how do the things this project knows relate to each other</em>. Audit goes to L5. Convention lookup goes to L6. Knowledge traversal goes to the wiki.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §VI Schedules -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Schedules" numeral="VI" title="Workflows on a clock." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cowork runs workflows. Schedules run the same workflows on a clock. Daily, weekly, or a full cron expression — Cowork triggers the run, records the result, and posts the next step into the project's timeline.
-        </p>
-        <p>
-          Three shapes, in increasing project-attachment:
-        </p>
-      </div>
-
-      <div class="mt-8 grid gap-px overflow-hidden border border-rule md:grid-cols-3 max-w-5xl" style="background: var(--rule);">
-        {scheduleShapes.map((s) => (
-          <article class="p-6 md:p-7" style="background: var(--paper);">
-            <h3 class="font-display mb-3" style="font-variation-settings: 'SOFT' 40, 'opsz' 28; font-size: 1.1rem; color: var(--shell);">{s.label}</h3>
-            <p class="font-serif" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 0.95rem;">{s.body}</p>
-          </article>
-        ))}
-      </div>
-
-      <div class="mt-10 max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Run history sits on the project timeline as glyphs: success, failure, currently-running. Click one to read the agent's log for that run; click the linked task or schedule to jump back to the source.
-        </p>
-        <p>
-          A pattern Cowork falls into often: a project's <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">tasks.md</code> lists a recurring action. Cowork reads it on project open and creates a task-bound schedule automatically — the practitioner sees the cron suggestion and confirms.
-        </p>
-      </div>
-
-      <Asterism />
-
-      <blockquote class="mx-auto max-w-3xl text-center">
-        <p class="pullquote">
-          Scenarios run a workflow. Schedules <em style="color: var(--shell); font-style: italic;">keep it running.</em>
-        </p>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- §VII Dispatch -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Cortex Dispatch" numeral="VII" title="Hand the work off from your phone. Pick it up at the desk." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex Dispatch is the phone-side companion to desktop Cowork. Open it on a phone — it installs as a Progressive Web App — and the screen is one text box and one microphone button. Type the task, or hold to record. Dispatch routes it to the desktop Cowork instance signed into the same account; Cowork picks it up and runs.
-        </p>
-        <p>
-          Voice goes through Cloudflare R2: the phone uploads the audio directly, the server transcribes, and the transcript reaches the Cowork session as the next user message. The Cowork window does not need to be in the foreground. The desktop machine does need to be running and signed in.
-        </p>
-        <p>
-          A common shape: the procurement manager hears a supplier name in a meeting and dictates <em>"pull the 304 stainless rows from the last BOM and re-match against HiQLCD 1.4."</em> Forty minutes later, back at the desk, the matched workbook is open in the Results sheet and the decisions are written to <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">progress.md</code>. Dispatch did not replace Cowork. It moved the trigger out of the office.
-        </p>
-        <p>
-          Dispatch is not a separate agent. It is a remote control. Every guardrail Cowork enforces locally — the out-of-workspace gate on file writes, the practitioner-decides pauses on coverage and proxy choice — fires the same way whether the run started from the keyboard or the phone. SSO authenticates Dispatch the same way it authenticates the desktop.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §VIII Computer Use -->
-  <section id="computer-use" class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Computer Use" numeral="VIII" title="macOS only — direct GUI control of installed apps." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          This is what makes Cowork an agent, not a script. It can drive any application installed on your machine — including software with no API and no plugin ecosystem.
-        </p>
-        <p>
-          When Computer Use is enabled, Cowork gains 21 MCP tools for direct GUI interaction: screenshot, zoom, click (left, right, double, triple, middle), type, key press, scroll, drag, application launch, clipboard read/write, and others. The agent can drive any installed desktop application — openLCA dialogs, a legacy ERP, an internal cost spreadsheet, any app on the machine — without requiring a command-line interface. Before each action, the user approves which applications the agent may control. The main window docks to a side panel; a visible overlay displays "Claude is using your computer." Pressing Escape interrupts at any point.
-        </p>
-        <p class="font-serif italic" style="color: var(--ink-mute);">
-          Computer Use is not available on Windows.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §IX Skills -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Skills" numeral="IX" title="The platform that learns from the work." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cowork ships with bundled skills, pulls more from a reviewed marketplace, and writes new ones from your own repeated work. The platform's LCA intelligence accumulates from practice — not from the vendor.
-        </p>
-        <p class="font-display italic" style="color: var(--shell); font-size: 1.15rem; line-height: 1.4;">
-          A workflow you've run twice becomes a skill the whole team can reuse.
-        </p>
-        <p>
-          <a href="/skills" class="smallcaps" style="color: var(--shell);">How skills work — the full story →</a>
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §X Data privacy -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Data stays on your machine" numeral="X" title="Local catalogs. Local sessions. Local audit trail." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Four LCA catalogs are downloaded to local storage at startup — HiQLCD 1.4, Ecoinvent 3.12, CarbonMinds 2.0, Agri-footprint 7.0 — and kept current via verified sync. Catalog search runs locally against the downloaded files. No network call is made for a catalog query. Once downloaded, catalogs work offline.
-        </p>
-        <p>
-          The <strong style="font-weight: 500;">out-of-workspace gate</strong> runs on every file write and shell command. Any operation whose path falls outside the project folder is intercepted before it executes: the user sees the specific path, a one-sentence reason, and three options — Allow once / Always allow this directory / Deny. The gate fires regardless of session mode. The agent cannot bypass it.
-        </p>
-        <p>
-          The full data-handling story — what's stored, what isn't, and where — is on <a href="/security" style="color: var(--shell);">the security page</a>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §XI Compare -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Cowork vs Chat" numeral="XI" title="Cortex Cowork runs workflows. On your machine. In your project folder." />
-
-      <div class="mt-10 overflow-hidden rounded-sm border border-rule" style="background: var(--paper);">
-        <table class="w-full" style="border-collapse: collapse;">
-          <thead>
-            <tr style="background: var(--paper-rim);">
-              <th class="eyebrow text-left p-4 border-b border-rule"></th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Cortex Chat</th>
-              <th class="eyebrow text-left p-4 border-b border-rule" style="color: var(--shell);">Cortex Cowork</th>
-            </tr>
-          </thead>
-          <tbody class="font-serif" style="font-size: 0.92rem; line-height: 1.5; font-variation-settings: 'opsz' 16;">
-            {compare.map(([label, chat, cowork]) => (
-              <tr>
-                <td class="p-4 border-b border-rule" style="color: var(--ink-mute); font-weight: 500;">{label}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink-mute);">{chat}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink);">{cowork}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p class="mt-8">
-        <a href="/product/chat" class="smallcaps" style="color: var(--ink-mute);">Meet Cortex Chat →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
       <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        Install once. Pick up where you left off.
+        Choose a tool for new work
       </h2>
       <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Cowork keeps the project context between restarts: the decisions made, the proxy choices documented, the rows already matched. The six-layer memory is on disk, not in a cloud session. The next time the project opens, the agent starts from where the last session ended.
+        Compare background datasets in Cortex Chat. For an existing report, check which digital experts you can access. To query data from your own tools, see the CLI and integration guides.
       </p>
       <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <DownloadButtons locale="en" />
-        <a href="mailto:info@hiqlcd.com" class="ticket-ghost">Questions · info@hiqlcd.com</a>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-serif" style="color: var(--ink-mute); font-variation-settings: 'opsz' 14;">
-        <a href="/standards" style="color: var(--ink-mute);">Standards alignment — ISO 14067, CBAM, EF method</a>
-        <a href="/security" style="color: var(--ink-mute);">Data stays on your machine</a>
-        <a href="/solutions/bom-matching" style="color: var(--ink-mute);">BOM matching walkthrough</a>
+        <a href="/product/chat" class="ticket">Explore Cortex Chat</a>
+        <a href="/product/experts" class="ticket-ghost">View digital experts</a>
+        <a href="/docs" class="ticket-ghost">Read CLI docs</a>
       </div>
     </div>
   </section>

@@ -1,215 +1,69 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import Asterism from '@/components/Asterism.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'Cortex Chat — HiQ Cortex';
-const description =
-  'LCA 数据检索，在一次对话里完成。中文英文均可输入。Cortex 搜索前只问一个问题，从 14 个数据库返回排名候选——来源标注，每条假设都摆在明处。';
-
-const compare = [
-  ['运行位置',     '浏览器（云端）',                                                             '桌面应用（本地）'],
-  ['文件访问',     '每次会话上传',                                                               '读写项目文件夹'],
-  ['对话历史',     '云端同步；保留当前对话窗口；偏好持续保存',                           '仅本地'],
-  ['本地工具执行', '不支持',                                                                     'Python、Shell、自定义 MCP 工具'],
-  ['技能系统',     '核心搜索技能',                                                               '完整技能市场 + 自定义技能'],
-  ['决策记录',     '提取的用户记忆',                                                             '追加写入的 progress.md，每条决策带时间戳'],
-  ['最适合',       '单次检索：一个材料、一份 BOM、一个方法学问题',                             '跨天项目：审计追踪、多会话记忆、结构化导出'],
-  ['类比',         '"LCI 数据的 Wolfram Alpha"',                                              '"全天候在你机器上工作的 LCA 初级顾问"'],
-];
+const title = 'Cortex Chat · LCA 背景数据检索 — HiQ Cortex';
+const description = '用 Cortex Chat 按来源、版本和系统模型比较 LCA 背景数据，核对字段权限，在项目中续聊或分享限时快照。';
 ---
 
 <BaseLayout title={title} description={description} locale="zh">
-
-  <!-- Hero -->
-  <section class="relative">
-    <div class="container-page pt-14 md:pt-20 pb-14">
-      <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">产品 · Cortex Chat</p>
-        <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
-      </div>
-      <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.05; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 20ch;">
-        LCA 数据检索：<em style="color: var(--shell); font-style: italic; font-variation-settings: 'SOFT' 80;">在一次对话里</em>完成。
-      </h1>
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        中文英文均可输入。Cortex 搜索前只问一个问题。从 14 个数据库返回排名候选——来源标注，数据质量评分，每条假设都摆在明处。
-      </p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a href="/chat" class="ticket">打开 Cortex Chat <span aria-hidden="true">→</span></a>
-        <a href="/zh/solutions/bom-matching" class="ticket-ghost">查看 BOM 匹配流程</a>
-      </div>
+  <section class="container-page pt-14 md:pt-20 pb-14">
+    <p class="eyebrow mb-10 border-b border-rule pb-4">产品 · Cortex Chat</p>
+    <h1 class="font-display" style="font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -0.025em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">为你的 LCA 选一条背景数据。</h1>
+    <p class="mt-8 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; color: var(--ink-mute);">用中文或英文描述材料，Cortex Chat 可以按产地、生产路线和系统模型比较候选数据集。</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="https://cortex.hiqlcd.com/chat" class="ticket">打开国内 Chat</a>
+      <a href="https://cortex.hiq.earth/chat" class="ticket-ghost">打开海外 Chat</a>
     </div>
   </section>
 
-  <!-- §I 双语检索 -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="双语检索" numeral="I" title="中文工厂术语：搜索之前就解决。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          中国制造业 BOM 里的术语，在 Ecoinvent 里往往没有直接对应项："背钩"（手表表壳零件）、"IGBT 模块"、"502 胶水"。这是翻译问题——此前的工具把它留给了从业者。Cortex 内置数千条经人工整理的材料到数据集映射，积累自多年 LCA 从业者的实际决策。"IGBT 模块"对应 Ecoinvent 3.12 中的 <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">market for insulated gate bipolar transistor, electric vehicle application</code>。"502 胶水"映射到聚氨酯胶黏剂——这是有依据的代理决策。"绝缘栅双极晶体管"和"IGBT 模块"是同一个元器件，但命名精度不同，匹配的数据集也不同。映射如实反映这一点。
-        </p>
-        <p>
-          搜索索引内置一部专为 LCA 中文术语调校的词典，涵盖数万条 LCA 专业术语。没有它，"镍板"会被切分成覆盖所有含"镍"记录的词元——镍电池回收、镍精炼、镍合金铸造，一起出来。有了它，"镍板"精确对应镍板，噪声消失。
-        </p>
-        <p>
-          Cortex 同时检索中文和英文名称字段。查询"304 不锈钢"，同一轮检索中既命中 HiQLCD 记录的中文名称索引，也命中 Ecoinvent 和 EF 记录的英文名称索引。结果表双语呈现——"冷硬卷，304不锈钢（Cold-rolled annealed coil, 304 stainless steel）"——中国工厂可以对应供应商报告，德国核查员可以直接读 EU 标准名称，不需要再查一次。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §II 澄清问题 -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="澄清问题" numeral="II" title="在搜索之前问，不是之后。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          当答案会实质性影响检索结果时，Cortex 在搜索前问一个问题。其余情况不问。
-        </p>
-        <p>
-          条件是精确的。原铝和再生铝的碳强度相差约 10 倍——中国原铝约 14–20 kgCO₂e/kg，再生铝 0.5–1.5。一个没有指定生产路线的"铝"查询，返回的结果集既不能用于 EPD，也不能用于 CBAM 申报。Cortex 在暂停前明确说出这一点：差距量级、两个选项，以及同时搜索两者的第三选项。界面呈现可点击按钮，而不是要求从业者在文本框里输入一个也许没背下来的答案。
-        </p>
-        <p>
-          碳钢方面，BF-BOF 和 EAF 路线相差 3–5 倍。区域电网，跨网格的差异可达 20 倍。对于"胶黏剂"或"塑料"这类映射到几十种不同物质类别的通用词，任何不经澄清的结果都是噪声。在这些情况下，Cortex 会问。材料已经精确指定时——"冷轧 304 不锈钢卷板"带了合金牌号、工艺和产品形态——不追问。
-        </p>
-        <p>
-          每次澄清都包含一个默认值和"同时搜索"的出口。不回答推进搜索，不中断搜索。每轮最多问一次，一次面板覆盖最多三个维度。不循环。
-        </p>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="查询示例" numeral="I" title="铝型材要查到哪道工序？" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <blockquote class="border-l border-rule pl-6 text-xl italic">“帮我找国产铝窗型材的背景数据，采购单上按公斤计。”</blockquote>
+        <p>铝坯和挤压成型的窗框型材都按公斤计，生产环节却不同。如果研究范围还不清楚，Cortex Chat 可以追问：只查铝材，还是要把挤压工序也算进去？还缺哪些条件？例如合金牌号、原生或再生路线、产地和年份。</p>
+        <p>假设供应商确认是 6063 铝合金，研究范围也包括挤压，就可以接着查覆盖这道工序的记录。结果可能有多条、只有一条，也可能没有合适的匹配。要是只找到铝坯数据，可以先问清用它做代理会漏掉哪些工序，再决定是否采用。</p>
       </div>
     </div>
   </section>
 
-  <!-- §III 14 个数据库 -->
   <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="14 个数据库" numeral="III" title="权威数据底层：供应链两侧都有覆盖。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex 的数据底层由 14 个权威 LCA 数据库构成——每一个都经过授权、专为 LCA 实践整理，不是公开免费来源拼凑的数据集。针对具体查询，系统根据声明的使用场景、地区和方法学要求激活相应数据源，以一份排名候选清单返回结果，而不是 14 个需要用户逐一整合的独立请求。
-        </p>
-        <p>
-          <strong style="font-weight: 500;">HiQLCD 1.4</strong> 是中国优先数据库：数万条中国本土 LCI 记录，覆盖每一个中国省级电网。CN-BJ 和 CN-SH 的电力碳强度不同，因为西北和东部的煤电与可再生能源比例不同。Ecoinvent 的中国覆盖有 2.3 倍区域差异，HiQLCD 的是 18.7 倍。<strong style="font-weight: 500;">Ecoinvent 3.12</strong> 提供国际覆盖，以及从业者和核查员在 EU、全球和跨境场景中通用的标准命名。两者在同一次查询里都有。
-        </p>
-        <p>
-          其余 14 个数据库中：<strong style="font-weight: 500;">EF 3.1</strong>，EU PEF 和 CBAM 合规参考数据；<strong style="font-weight: 500;">CarbonMinds 2.0</strong>，精细化学品；<strong style="font-weight: 500;">TianGong 1.0</strong>，中国学术 LCI 研究；<strong style="font-weight: 500;">WorldSteel 1.0</strong>，行业协会钢铁参考数据；<strong style="font-weight: 500;">HiQLCD-AL 2.0</strong>，铝供应链深度数据；<strong style="font-weight: 500;">Agri-footprint 7.0</strong>，食品与农业 EPD；以及其他覆盖地区和专项领域的数据库。
-        </p>
-        <p>
-          CBAM 场景下，Cortex 在单次响应中呈现双侧数据。中国钢铁出口商既需要来自 HiQLCD 的实际生产 GWP——中国 BF-BOF 路线约 1.7–2.5 kgCO₂e/kg——也需要 EF 或 Ecoinvent 的 EU 参考值用于申报。Cortex 同时检索两者，并排返回。
-        </p>
-        <p>
-          每条结果携带：数据集键值、GWP100（已授权的情况下）、单位、地理区域、系统模型、数据库名称和版本，以及数据集详情页链接。搜索是一次对话轮次。来源记录完整。
-        </p>
-        <p class="font-serif italic" style="font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.98rem;">
-          通用 AI 可能从训练数据中估算。Cortex 从经授权的来源中检索。前者在猜，后者在查。
-        </p>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="候选比较" numeral="II" title="先看口径，再比 GWP100。" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p><strong>来源与版本。</strong>选定同一数据源，保持系统模型不变，让 Chat 对照上次研究使用的版本和较新的版本。把记录里的数据年份、地区、工艺说明和单位逐项对照供应商规格书。有记录链接时，可以打开原条目核实。</p>
+        <p><strong>系统模型。</strong>在同一版 ecoinvent 中，分别查截断（cut-off）和 APOS 模型下的候选。两种模型对回收和共产品的处理不同，先看哪种符合研究目标。即使都按公斤计，系统边界或表征方法不同，GWP100 数值也未必能直接比较。</p>
+        <p><strong>数据质量。</strong>数据质量指标（DQI）有值时按 0–1 显示，越高越好，分数可能来自估算。时间、地理、技术、完整性和可靠性是理解数据质量的五个维度，各条记录未必都有分项评分。DQI 不代表匹配置信度。分数再高，也要回到工艺说明确认有没有包含挤压。详见<a class="underline" href="/zh/guides/search-results">检索结果指南</a>。</p>
       </div>
     </div>
   </section>
 
-  <!-- §IV 数据质量 -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="数据质量" numeral="IV" title="分数反映什么，不反映什么。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          每个搜索候选都附带数据质量指标。分数反映两件 Cortex 可以从记录本身计算的事：版本时效——数据集来自当前数据库版本还是旧版本——以及字段完整性——记录是否携带让它可用的元数据。
-        </p>
-        <p>
-          这是一个结构性代理指标，不是 Pedigree Matrix（Pedigree 矩阵）的五维度评分。Pedigree Matrix 的五个维度——时间性、地理性、技术性、完整性、可靠性——由人工 LCA 从业者在数据集进入来源数据库时给出。Cortex 从来源数据库提供这些维度分数的地方检索并展示它们。Cortex 自身的 DQI 浮点数是一个规则引擎数值：0–1，在查询时计算，基于版本时效（权重 60%）和字段完整性（权重 40%）。
-        </p>
-        <p>
-          这个区别重要。两个候选来自同一数据库的同一版本，版本时效分量相同；如果其中一个有明确的系统边界定义而另一个没有，字段完整性分量会把它们区分开来。分数是筛选器和加权参考，不是替代阅读数据集记录的依据。
-        </p>
-        <p>
-          DQI 在搜索响应和 API 中均可见。它不是导出 Excel 文件中的列——导出文件携带 GWP、来源、版本、系统模型、代理说明和数据集链接。DQI 的讨论发生在搜索过程中；导出文件携带的是证据。
-        </p>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="数据权限" numeral="III" title="目录有 19 个来源，字段按许可开放。" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>国内和海外站的目录相同，各有 8 个商业来源和 11 个公开来源。同一来源的不同版本和系统模型不重复计数。19 是目录总数，单次检索可按需选源。</p>
+        <p><strong>5 个自有商业来源。</strong>不披露单元过程记录（UPR）或逐流明细。上游追溯图只列名称，不显示数值。</p>
+        <p><strong>3 个第三方商业来源。</strong>查看 UPR 或逐流明细需要专项授权。获准查看不等于可以导出或转发。</p>
+        <p><strong>11 个公开来源。</strong>登录后可按各来源的规则查询。使用和再分发仍须遵守相应许可。</p>
+        <p>即使没有数据许可，也能查到名称、来源、版本、地区、系统模型和可用链接。受限的 GWP100 数值不会显示。支持单条开通的记录需要你明确确认，购买额度不会自动开通。取得单条数值不包含整库、清单明细或下载权限。</p>
+        <p>软件订阅和数据库许可分开办理。各来源的字段限制、例外与导出规则见<a class="underline" href="/zh/guides/database-licensing">数据库与数据权限指南</a>。</p>
       </div>
     </div>
   </section>
 
-  <!-- §V 记忆 -->
   <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="记忆" numeral="V" title="什么保留，什么不保留。" />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Cortex 保留对下一次搜索有用的内容。对话本身不保留。
-        </p>
-        <p>
-          会话结束后，Cortex 提取并存储：用户陈述的行业和 LCA 用途、偏好的数据库、最常检索的材料及指定的生产路线，以及正在进行的项目。说过"中国项目用 HiQLCD，EU EPD 用 Ecoinvent"的从业者，下次不用再说。初次接触 LCA、要求用简明语言解释术语的从业者，此后每次会话都沿用同样的表达方式，无需重新指定。
-        </p>
-        <p>
-          原始对话——实际消息——保留在当前对话窗口内。超出后，最旧的轮次会被丢弃。提取的偏好不会丢弃。它们是用户档案，不是对话记录。
-        </p>
-        <p class="font-serif italic" style="font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.98rem;">
-          说一次"EU EPD 用 Ecoinvent"。下一次会话，Cortex 直接用。
-        </p>
-        <p>
-          数据来源偏好的变更需要一次确认。会话中途说"这条查询用 Ecoinvent"，会看到一步确认提示，确认后会话的活跃数据库立即切换，并存储供后续会话使用。由用户决定；Cortex 记录下来。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- §VI Chat vs Cowork -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="选哪个 Cortex" numeral="VI" title="Chat 答问题。Cowork 跑流程。" />
-      <p class="max-w-2xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        Chat 和 Cowork 共用同一个检索引擎。工作的规模决定打开哪个。
-      </p>
-
-      <div class="mt-10 overflow-hidden rounded-sm border border-rule" style="background: var(--paper);">
-        <table class="w-full" style="border-collapse: collapse;">
-          <thead>
-            <tr style="background: var(--paper-rim);">
-              <th class="eyebrow text-left p-4 border-b border-rule"></th>
-              <th class="eyebrow text-left p-4 border-b border-rule" style="color: var(--shell);">Cortex Chat</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Cortex Cowork</th>
-            </tr>
-          </thead>
-          <tbody class="font-serif" style="font-size: 0.92rem; line-height: 1.5; font-variation-settings: 'opsz' 16;">
-            {compare.map(([label, chat, cowork]) => (
-              <tr>
-                <td class="p-4 border-b border-rule" style="color: var(--ink-mute); font-weight: 500;">{label}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink);">{chat}</td>
-                <td class="p-4 border-b border-rule" style="color: var(--ink);">{cowork}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p class="mt-10 max-w-3xl font-serif" style="font-size: 1.02rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        在 Chat 里处理 CBAM 查询，返回带来源的候选，供申报人自行计算。在 Cowork 里跑 CBAM 流程，匹配完整 BOM，在追加写入的日志中记录每条代理替换及其偏差方向，导出核查员会读的 Excel 文件。
-      </p>
-      <p class="font-serif italic" style="font-variation-settings: 'opsz' 16; color: var(--ink-mute); font-size: 0.98rem;">
-        不要用 Chat 来判断 Cowork 的能力——Chat 本身就是轻量模式。
-      </p>
-
-      <p class="mt-6">
-        <a href="/zh/product/cowork" class="smallcaps" style="color: var(--shell);">了解 Cortex Cowork →</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        问 Cortex 查个材料。
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        一个问题就够。输入材料名——中文或英文——Cortex 从 14 个数据库返回候选，来源附在旁边。
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href="/chat" class="ticket">打开 Cortex Chat <span aria-hidden="true">→</span></a>
-        <a href="/zh/docs" class="ticket-ghost">API 接入</a>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-serif" style="color: var(--ink-mute); font-variation-settings: 'opsz' 14;">
-        <a href="/zh/standards" style="color: var(--ink-mute);">标准对齐——ISO 14067、CBAM、EF 方法学</a>
-        <a href="/zh/security" style="color: var(--ink-mute);">数据处理说明</a>
+    <div class="container-page py-16 md:py-20">
+      <SectionMark kicker="项目工作区" numeral="IV" title="供应商回信后，回到原会话接着查。" />
+      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; color: var(--ink);">
+        <p>按项目归类会话，已有的铝材查询也可以移到对应工作区。供应商补发规格书后，打开原会话，补充已确认的牌号和工艺。这样再看候选时，能对照最初的需求和后来补齐的条件。</p>
+        <p>给同事看比较结果前，检查对话和附件，删去客户身份、供应商机密和受限数据。生成会话快照时选择有效期，也可以提前撤销链接。分享快照不会把数据库许可转给收件人。</p>
+        <p>访客可以浏览欢迎页，登录后才能使用会话。国内和海外站分别授权，请在持有许可的站点登录。切换界面语言不会改变授权区域。</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="https://cortex.hiqlcd.com/chat" class="ticket">打开国内 Chat</a>
+          <a href="/zh/guides/sessions-sharing" class="ticket-ghost">查看分享指南</a>
+        </div>
       </div>
     </div>
   </section>

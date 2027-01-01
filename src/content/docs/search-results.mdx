@@ -1,31 +1,29 @@
 ---
-title: Reading search results
-description: Open dataset details and check product, process, region, and unit.
+title: Check a search result
+description: Compare the reference product, process, region and unit before using a value.
 section: Start here
 order: 3
 locale: en
 ---
 
-Candidates need checking before they become calculation inputs.
+## How many candidates did you find?
 
-## Open the dataset link
+- **None.** Check the product name and source selection. Try a wider region and ask what would change if you used a proxy.
+- **One.** Check the record against your study. A single result can still describe the wrong process.
+- **Several.** Ask for a side-by-side comparison by source, version, system model, region and year.
 
-Tables in the conversation retain dataset links. Open one to view details in the side panel: name, reference product, database, version, system model, region, unit, and description. Available fields depend on the source.
+## Does the process fit?
 
-A failed detail request should not remove a candidate or link already obtained during search. Missing information and restricted access are different cases. Do not fill a gap with another dataset's value.
+Open the record link when available. Check the reference product and production route. For example, virgin resin production and film extrusion are separate activities. A market dataset may already include transport and losses. Check the description before adding either to the model.
 
-## Product and process
+Check that the region and year represent your supply. Express the quantity in your model in the dataset’s reference unit. To convert square meters of film to kilograms, for example, you need the mass per unit area.
 
-Distinguish raw materials, processing activities, and finished products. Polyethylene granulate can be a material input to film production; it is not finished film or a construction product. Also check virgin or recycled content, formulation, and forming process.
+## Can you compare the values?
 
-## Production and market
+For GWP100, check the unit, system boundary, system model and characterization method. If these differ, do not treat the results as interchangeable emission factors. If a value is absent, check the source and [your access](/guides/database-licensing). Keep any proxy and its value under its own source.
 
-Production data describes a production activity. Market data may include supply mixes, transport, and losses. Check the description to avoid counting a process twice.
+## What does DQI tell you?
 
-## Unit, region, and boundary
+When shown, the data quality indicator (DQI) ranges from 0 to 1. Higher is better. It does not measure confidence in the match.
 
-Check how the dataset unit converts to the amount required by your model, whether the region fits, and which processes are included. Values from different system models or impact assessment methods cannot be compared solely by magnitude.
-
-## Free results
-
-Free database results are listed separately in the conversation. Check that the product and use fit, and note differences in process, region, and boundary. Continue the conversation when you need to add conditions.
+Consider five dimensions: Temporal, Geographic, Technology, Completeness and Reliability. A score may be an estimate based on version, source, model and available fields. It need not reflect five separate measurements.
