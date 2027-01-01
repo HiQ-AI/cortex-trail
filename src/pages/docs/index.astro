@@ -2,227 +2,83 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'API docs — HiQ Cortex';
-const description =
-  'The Cortex API surface in four protocols — REST, MCP, AG-UI, A2A. When to reach for each, the minimal call to get started, and where the full reference lives.';
-
-const protocols = [
-  {
-    code: 'REST',
-    when:
-      'You have a list of materials and need matched, DQI-scored LCA dataset candidates back in one call — no streaming required, no client configuration. REST is the right choice for backend batch jobs, CBAM scope walkthroughs, and BOM screening pipelines where you POST a query and parse the JSON response.',
-    detail:
-      'Cortex handles query decomposition, vector retrieval, and field verification internally. The response carries a "datasets" array; each entry includes name, loc, src, ver, model, dqi, gwp (when the dataset is non-restricted), and a fit rating (high / medium / low). Add stream=true to receive an SSE event stream instead.',
-    endpoint: 'POST https://x.hiqlcd.com/api/cortex/search',
-    example: `curl -s -X POST https://x.hiqlcd.com/api/cortex/search \\
-  -H "X-API-Key: sk_xxx" \\
-  -H "Content-Type: application/x-www-form-urlencoded" \\
-  -d 'message=stainless+steel+304&stream=false'`,
-    lang: 'bash',
-  },
-  {
-    code: 'MCP',
-    when:
-      'You are connecting an AI coding assistant — Cursor, Claude Desktop, Claude Code, Cline, or any client that speaks Model Context Protocol — and want Cortex LCA search available as a native tool inside that client.',
-    detail:
-      'MCP exposes two tools: search_datasets (semantic retrieval, returns top-k candidates) and lookup_datasets (batch detail fetch by dataset key). Claude Desktop, Cursor, and Claude Code all use the same config block; only the file path differs.',
-    endpoint: 'POST https://x.hiqlcd.com/api/cortex/mcp  (Streamable HTTP, JSON-RPC over SSE)',
-    example: `// ~/.cursor/mcp.json  (or project-level .cursor/mcp.json)
-{
-  "mcpServers": {
-    "cortex": {
-      "url": "https://x.hiqlcd.com/api/cortex/mcp",
-      "headers": {
-        "X-API-Key": "sk_xxx"
-      }
-    }
-  }
-}`,
-    lang: 'json',
-  },
-  {
-    code: 'AG-UI',
-    when:
-      'You are building a front-end chat interface or connecting an Agent framework that speaks the AG-UI protocol. One POST returns a server-sent event stream — RUN_STARTED, TEXT_MESSAGE_CONTENT deltas, RUN_FINISHED. CORS is open; you can call this from a browser directly.',
-    detail:
-      'The thread_id field carries session continuity across calls. Use @ag-ui/client to parse the SSE stream without writing the event machine by hand.',
-    endpoint: 'POST https://x.hiqlcd.com/api/cortex/agui',
-    example: `curl -sN -X POST https://x.hiqlcd.com/api/cortex/agui \\
-  -H "Content-Type: application/json" \\
-  -H "Accept: text/event-stream" \\
-  -H "X-API-Key: sk_xxx" \\
-  -d '{
-    "thread_id": "thread-001",
-    "run_id": "run-001",
-    "messages": [
-      {"id": "msg-1", "role": "user", "content": "Find datasets for polyethylene, GLO region"}
-    ],
-    "tools": [], "context": [], "state": {}
-  }'`,
-    lang: 'bash',
-  },
-  {
-    code: 'A2A',
-    when:
-      'Your system follows the Google Agent-to-Agent protocol and you want to register Cortex Chat as a peer agent. A2A uses JSON-RPC 2.0 over HTTP. Fetch the agent card for capability discovery, then call message:stream for substantive queries — the non-streaming message:send works only for short exchanges that do not trigger the LLM streaming path.',
-    detail:
-      'The response is an SSE stream of JSON-RPC objects carrying TaskStatusUpdateEvent and TaskArtifactUpdateEvent increments until status.state reaches completed.',
-    endpoint: 'Root prefix · https://x.hiqlcd.com/api/cortex/a2a',
-    example: `# Discover agent capabilities
-curl -s https://x.hiqlcd.com/api/cortex/a2a/agents/chat/.well-known/agent-card.json \\
-  -H "X-API-Key: sk_xxx"
-
-# Stream a query
-curl -sN -X POST https://x.hiqlcd.com/api/cortex/a2a/agents/chat/v1/message:stream \\
-  -H "Content-Type: application/json" \\
-  -H "Accept: text/event-stream" \\
-  -H "X-API-Key: sk_xxx" \\
-  -d '{
-    "jsonrpc": "2.0", "id": "req-1", "method": "message/stream",
-    "params": {
-      "message": {
-        "messageId": "msg-1", "contextId": "ctx-001", "role": "user",
-        "parts": [{"kind": "text", "text": "Carbon footprint data for polyethylene"}]
-      }
-    }
-  }'`,
-    lang: 'bash',
-  },
-];
+const title = 'CLI & Integrations — HiQ Cortex';
+const description = 'Choose a command-line tool for background data, published declarations or local EPD review. Check API access before connecting an application.';
 ---
 
 <BaseLayout title={title} description={description}>
+  <header class="container-page py-14 md:py-20">
+    <p class="eyebrow mb-10 border-b border-rule pb-4">Reference · HiQ Cortex</p>
+    <h1 class="font-display max-w-[26ch]" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.15; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
+      CLI & Integrations
+    </h1>
+    <p class="mt-8 max-w-2xl font-serif italic text-xl" style="color: var(--ink-mute);">{description}</p>
+  </header>
 
-  <!-- Hero -->
-  <section class="relative">
-    <div class="container-page pt-14 md:pt-20 pb-14">
-      <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
-        <p class="eyebrow">Reference · API docs</p>
-        <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
-      </div>
-      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.03; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">
-        The Cortex API surface, four protocols.
-      </h1>
-      <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.15rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        This page tells you which protocol to use and how to make your first call. The full
-        reference lives at <a href="https://docs.x.hiq.earth" style="color: var(--shell);">docs.x.hiq.earth</a>.
-      </p>
-    </div>
-  </section>
+  <div class="container-page pb-14">
+    <table class="w-full max-w-4xl text-left">
+      <thead class="eyebrow">
+        <tr><th scope="col" class="pb-3">Task</th><th scope="col" class="pb-3">Tool</th></tr>
+      </thead>
+      <tbody>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">Find LCA background data</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#environmental-data">environmental-data</a></td>
+        </tr>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">Find a published EPD</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#epd-data">epd-data</a></td>
+        </tr>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">Review an EPD case file</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#cortex-epd">cortex-epd</a></td>
+        </tr>
+        <tr class="border-t border-rule">
+          <th scope="row" class="py-4 pr-4 font-normal">Connect an application</th>
+          <td class="font-mono text-sm break-words"><a class="underline underline-offset-4" href="#api">REST / AG-UI / A2A</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-  <!-- §I Authentication -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-14 md:py-16">
-      <SectionMark kicker="Authentication" numeral="I" title="One header. Two limits." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.02rem; line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        <p>
-          Keys are not self-serve at this time. Email <a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a> with your use case and preferred protocol; HiQ-AI provisions a key and shares the account console link.
-        </p>
-        <p>Once you have a key, every Cortex endpoint accepts one header:</p>
-        <pre class="font-mono" style="background: var(--paper); border: 1px solid var(--rule); padding: 0.9rem 1.1rem; font-size: 0.85rem; overflow-x: auto;"><code>X-API-Key: sk_xxx</code></pre>
-        <p>
-          MCP also accepts <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">Authorization: Bearer sk_xxx</code>.
-          Never pass your key in the request body or URL query string — any key that enters
-          a log or browser history must be rotated.
-        </p>
-      </div>
-
-      <div class="mt-8 max-w-3xl overflow-hidden border border-rule" style="background: var(--paper);">
-        <table class="w-full" style="border-collapse: collapse;">
-          <thead>
-            <tr style="background: var(--paper-rim);">
-              <th class="eyebrow text-left p-4 border-b border-rule">Protocol</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Per-key</th>
-              <th class="eyebrow text-left p-4 border-b border-rule">Per-IP</th>
-            </tr>
-          </thead>
-          <tbody class="font-mono" style="font-size: 0.85rem;">
-            <tr>
-              <td class="p-4 border-b border-rule" style="color: var(--ink);">REST / AG-UI / A2A</td>
-              <td class="p-4 border-b border-rule" style="color: var(--ink);">300 req/min</td>
-              <td class="p-4 border-b border-rule" style="color: var(--ink);">500 req/min</td>
-            </tr>
-            <tr>
-              <td class="p-4" style="color: var(--ink);">MCP</td>
-              <td class="p-4" style="color: var(--ink-mute);">—</td>
-              <td class="p-4" style="color: var(--ink);">100 req/min</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="mt-6 max-w-3xl font-serif" style="font-size: 1rem; line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink-mute);">
-        Exceeding either limit returns <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">429 Too Many Requests</code>.
-        Each key carries a monthly LLM cost budget set at the account level.
-        <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">401</code>: key missing, invalid, or revoked.
-        <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">403</code>: subscription does not cover the requested data source.
-      </p>
-    </div>
-  </section>
-
-  <!-- §III Four protocols -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Four protocols" numeral="II" title="When to reach for each." />
-
-      <div class="mt-12 space-y-14">
-        {protocols.map((p) => (
-          <article>
-            <div class="grid gap-6 md:grid-cols-[10rem_minmax(0,_1fr)] md:gap-10">
-              <div>
-                <p class="font-mono" style="font-size: 1.05rem; letter-spacing: 0.03em; color: var(--shell);">{p.code}</p>
-                <p class="mt-2 font-mono" style="font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink-faint);">{p.endpoint}</p>
-              </div>
-              <div class="space-y-4">
-                <div>
-                  <span class="eyebrow" style="color: var(--shell);">When to use</span>
-                  <p class="mt-2 font-serif" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 1rem;">{p.when}</p>
-                </div>
-                <p class="font-serif" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink-mute); font-size: 0.96rem;">{p.detail}</p>
-                <pre class="font-mono" style="background: var(--paper-rim); border: 1px solid var(--rule); padding: 0.95rem 1.1rem; font-size: 0.78rem; line-height: 1.5; overflow-x: auto; color: var(--ink);"><code>{p.example}</code></pre>
-                <p class="mt-2">
-                  <a href="https://docs.x.hiq.earth" class="smallcaps" style="color: var(--shell); text-decoration: none;">Full {p.code} reference →</a>
-                </p>
-              </div>
-            </div>
-          </article>
-        ))}
+  <section id="environmental-data" class="border-t border-rule scroll-mt-20" style="background: var(--paper-rim);">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="I" kicker="environmental-data" title="Find LCA background data" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>Sign in to <code>environmental-data</code> and select the organization that holds the data licence. Describe the material, production route, region and year.</p>
+        <p>Compare the source, version, unit and system model of the candidates you find. A record may appear by name even when its GWP100 result is restricted. Permission to view a value and permission to export it are separate.</p>
       </div>
     </div>
   </section>
 
-  <!-- §IV Common patterns -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-16 md:py-20">
-      <SectionMark kicker="Common patterns" numeral="III" title="Filter by source and system model." />
-      <div class="max-w-3xl space-y-4 font-serif" style="font-size: 1.02rem; line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        <p>
-          Pass <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">session_state</code>
-          as a JSON string in your REST body to scope results.
-        </p>
-        <ul class="space-y-2 list-disc pl-6 marker:text-[var(--ink-faint)]">
-          <li><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">session_state.sources</code> accepts <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">"HiQLCD"</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">"Ecoinvent:3.12.0"</code>, or a pipe-separated list (<code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">"HiQLCD:1.4.0|Ecoinvent:3.12.0"</code>).</li>
-          <li><code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">session_state.system_model</code> accepts <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">cut_off</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">apos</code>, or <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.88em;">consequential</code>.</li>
-        </ul>
-        <p>
-          Both fields default to empty (no filter applied). The MCP
-          <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">search_datasets</code>
-          tool exposes <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">sources</code> as a direct parameter.
-        </p>
+  <section id="epd-data" class="border-t border-rule scroll-mt-20">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="II" kicker="epd-data" title="Find a published EPD" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>Use <code>epd-data</code> to search published Environmental Product Declarations (EPDs). Public searches need no sign-in. Sign in separately for operations that require identification.</p>
+        <p>Check the product name, declaration number and validity dates on the published document. To reconcile figures with the underlying LCA report, <a class="underline underline-offset-4" href="#cortex-epd">review the case file</a>.</p>
       </div>
     </div>
   </section>
 
-  <!-- §V Get an API key -->
-  <section class="border-t border-rule">
-    <div class="container-page py-16 md:py-20">
-      <SectionMark kicker="Support" numeral="IV" title="When something breaks." />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        Authentication errors, rate-limit questions, dataset coverage gaps — open a ticket on the{' '}
-        <a href="https://github.com/HiQ-AI/cortex-desktop/issues" style="color: var(--shell);">GitHub issues tracker</a>.
-        For account, billing, or new-key requests, email{' '}
-        <a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a>.
-      </p>
+  <section id="cortex-epd" class="border-t border-rule scroll-mt-20" style="background: var(--paper-rim);">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="III" kicker="cortex-epd" title="Review an EPD case file" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>Group the declaration, LCA report and supporting tables in a local <code>cortex-epd</code> case. Keep each finding with its evidence and record the reviewer’s decision after checking any corrections.</p>
+        <p>Original files stay on your machine. Model analysis may process excerpts or page content.</p>
+        <p>For a Mod 101 verification report in Word, configure an authorized DOCX template for <code>icmq-mod101</code>. The verifier decides which product category rules apply and signs off on the conclusion. The CLI neither issues an EPD nor recalculates the model.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" class="border-t border-rule scroll-mt-20">
+    <div class="container-page py-12 md:py-16">
+      <SectionMark numeral="IV" kicker="API" title="Connect an application" />
+      <div class="max-w-3xl space-y-5 text-lg leading-relaxed">
+        <p>Use REST for service calls, AG-UI for Chat interactions or A2A for communication between agents. Check which interfaces your organization has enabled, what your key permits and which routes the gateway exposes.</p>
+        <p>The retirement notice dated 2026-11-25 covers <code>/api/cortex/mcp</code> and <code>/api/deck/mcp</code>. Avoid both endpoints for new integrations. Use the data CLIs above for searches. The notice does not cover the separate LCIA MCP service.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>
