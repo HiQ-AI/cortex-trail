@@ -1,190 +1,57 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import DownloadButtons from '@/components/DownloadButtons.astro';
 import SectionMark from '@/components/SectionMark.astro';
 
-const title = 'Security — HiQ Cortex';
-const description =
-  'What Cortex stores, what it does not, and where. Nine verifiable claims about data handling. Two gaps disclosed plainly.';
-
-const localArtifacts = [
-  ['Cowork session transcripts', "Every exchange with the local agent is stored as a file on your machine, scoped to your user account. The server has no copy."],
-  ['Project wiki', "Each project's wiki — entries, links between them, the entity graph — is stored in a local database on your machine. Nothing is read from it or uploaded to Cortex servers."],
-  ['Observer friction log', "The local log of tool errors and retries is written to your device and stays there whether or not you have upload enabled."],
-  ['Custom skills sedimented from your work', "Skills the observer pipeline extracts from your sessions are written as files in your chosen skills directory. They remain local until you explicitly contribute them to the marketplace."],
-];
-
-const claims = [
-  ["All traffic is encrypted in transit.", "Every user-facing connection uses HTTPS. There are no plaintext HTTP paths for user data."],
-  ["Chat sessions are stored under your account and are not accessible to other users.", "Conversation history and long-term memory are keyed to your user ID. The session store enforces this isolation at query time — one account cannot read another's."],
-  ["Commercial-database values are gated to license holders.", "Without a license, Cortex still returns the dataset name, region, unit, version, and link — enough to confirm the dataset exists. The licensed values are withheld until access is brought. No literature value is substituted."],
-  ["Your Cowork sessions never leave your device.", "Local agent sessions are stored in your app's local data directory. The server has no copy and no access path to them."],
-  ["Your project wiki is stored locally.", "Each project's wiki — entries, links, and the entity graph — lives in a local database on your machine. It is not uploaded to Cortex servers."],
-  ["Every GWP result includes its source database and version.", "The database name, version string, and system model are part of every result. Historical exports are not retroactively modified when a data provider releases a new version; each export captures the version at query time."],
-  ["Your data is not used to train AI models.", "There is no pipeline in the codebase that reads conversation history and sends it to a model training job."],
-  ["Observer friction upload can be turned off.", "The upload toggle is per-device, persisted locally. Turning it off stops all background uploads. The local friction log continues regardless."],
-  ["Uploaded BOM files are not persisted.", "File uploads sent during a Chat session are passed to the AI for the duration of that conversation. They are not stored in any database after the request completes."],
-];
+const title = "Security and data handling · HiQ Cortex";
+const description = "Where Cortex processes Web conversations, uploads and local EPD case files, and what to remove before sharing a snapshot.";
 ---
 
 <BaseLayout title={title} description={description}>
-
-  <!-- Hero -->
   <section class="relative">
     <div class="container-page pt-14 md:pt-20 pb-14">
       <div class="mb-10 flex items-baseline justify-between border-b border-rule pb-4">
         <p class="eyebrow">Reference · Security</p>
         <p class="running-footer">{new Date().toISOString().slice(0, 10)}</p>
       </div>
-      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400; max-width: 22ch;">
-        What Cortex stores. What it doesn't. Where.
+      <h1 class="font-display" style="font-size: clamp(2.2rem, 5.5vw, 4.5rem); line-height: 1.05; letter-spacing: -0.02em; font-variation-settings: 'SOFT' 40, 'opsz' 144; font-weight: 400;">
+        Where does Cortex process your data?
       </h1>
       <p class="mt-10 max-w-2xl font-serif italic" style="font-size: 1.18rem; line-height: 1.55; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Nine claims about data handling — each traceable to the code that enforces them. Two gaps disclosed plainly.
+        Web sessions use server processing. Local EPD case files stay on your device, but model analysis may involve excerpts or pages.
       </p>
     </div>
   </section>
 
-  <!-- §I What stays on your machine -->
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="What stays on your machine" numeral="I" title="Cowork is a local agent." />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        The sessions it runs, the project memory it accumulates, and the files it produces do not leave your device. None of these leave the device unless you initiate the action.
-      </p>
-
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        {localArtifacts.map(([title, body]) => (
-          <article class="border border-rule p-6" style="background: var(--paper);">
-            <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 30; font-size: 1.08rem; line-height: 1.2; color: var(--ink);">{title}</h3>
-            <p class="mt-3 font-serif" style="font-size: 0.96rem; line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink);">{body}</p>
-          </article>
-        ))}
+      <SectionMark kicker="Web · Chat and Digital Experts" numeral="I" title="Before you upload a report" />
+      <div class="max-w-3xl space-y-5 font-serif" style="line-height: 1.65;">
+        <p>Servers process the messages and files you send to Cortex Chat and Digital Experts. Only submit material you have permission to process online. Permission to read a supplier report internally may not cover uploading it for review.</p>
+        <p>The China site uses a domestic gateway. That alone does not establish where downstream services process data. If your project requires processing within mainland China, confirm the location of each service before uploading.</p>
       </div>
     </div>
   </section>
 
-  <!-- §II What goes to the server -->
   <section class="border-t border-rule" style="background: var(--paper-rim);">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="What goes to the server" numeral="II" title="Chat is different." />
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>Chat sessions persist server-side so the agent can continue across conversations.</p>
-        <p><strong style="font-weight: 500;">What Cortex stores on the server for Chat users:</strong></p>
-        <ul class="space-y-2 list-disc pl-6 marker:text-[var(--ink-faint)]">
-          <li>Conversation history, keyed to your user ID. No other user's account can read your sessions.</li>
-          <li>Long-term memory — a compiled profile of your preferences, databases, and LCA context. Extracted from conversation turns over time. Also keyed to your user ID.</li>
-        </ul>
-        <p><strong style="font-weight: 500;">What Cortex does not store:</strong></p>
-        <ul class="space-y-2 list-disc pl-6 marker:text-[var(--ink-faint)]">
-          <li>BOM files you upload during a Chat session. File uploads are passed to the AI for the duration of the conversation and are not written to any database table after the request completes.</li>
-        </ul>
-        <p class="font-serif italic" style="color: var(--ink-mute); font-size: 0.98rem;">
-          The distinction matters: Cowork data belongs to your machine. Chat history belongs to your account on the server.
-        </p>
+      <SectionMark kicker="Local review · cortex-epd" numeral="II" title="Original files and model inputs" />
+      <div class="max-w-3xl space-y-5 font-serif" style="line-height: 1.65;">
+        <p>The <code>cortex-epd</code> CLI organizes original documents by case on your machine. A model may process extracts or page content during review. A local case directory does not mean the entire review runs offline.</p>
+        <p>If a report must stay within your network, check whether the same rule covers a page image or a table excerpt before running model analysis.</p>
       </div>
     </div>
   </section>
 
-  <!-- §III Nine verifiable claims -->
   <section class="border-t border-rule">
     <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Nine verifiable claims" numeral="III" title="Statements about how the system behaves." />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        Each corresponds to an implemented check in the codebase.
-      </p>
-
-      <ol class="mt-10 space-y-7 font-serif" style="font-size: 1rem; line-height: 1.65; font-variation-settings: 'opsz' 18; color: var(--ink);">
-        {claims.map(([head, body], i) => (
-          <li class="grid grid-cols-[3rem_1fr] gap-4">
-            <span class="font-display italic" style="color: var(--shell); font-variation-settings: 'SOFT' 40; font-size: 1.05rem;">§ {String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <p class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 28; font-size: 1.08rem; line-height: 1.25; color: var(--ink);">{head}</p>
-              <p class="mt-2">{body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- §IV Restricted data -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Restricted data" numeral="IV" title="There are many LCA tools that return a number when they don't have a verified one. Cortex is not one of them." />
-
-      <div class="max-w-3xl space-y-5 font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        <p>
-          Several of the databases Cortex indexes are commercial — Ecoinvent, CarbonMinds, and others — and require a paid license from the data provider. The permission check runs on Cortex's side, before any result reaches the model.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">Without a license:</strong> you can still find the dataset. The name, source, version, region, system model, and link return normally — enough to confirm a dataset exists and decide whether the license is worth bringing.
-        </p>
-        <p>
-          <strong style="font-weight: 500;">With a license:</strong> the values appear. The license-protected fields — emission factors, inventory detail, the broader impact assessment results — show up in place of the <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">Licensed</code> marker.
-        </p>
-        <p>
-          There is no silent substitution with literature values or model-generated figures. Fabricating a substitute would pollute the deliverable with unverifiable numbers. The enforcement is in the code, not in instructions alone.
-        </p>
+      <SectionMark kicker="Chat snapshots" numeral="III" title="Check the contents before sharing a link" />
+      <div class="max-w-3xl space-y-5 font-serif" style="line-height: 1.65;">
+        <p>Review the conversation and attachments. Remove client identifiers, personal information, supplier secrets and restricted dataset details. Check whether the source license permits sharing with the intended recipient.</p>
+        <p>Chat snapshot links expire and you can revoke them earlier. A link does not transfer a database license.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- §V Two open gaps -->
-  <section class="border-t border-rule">
-    <div class="container-page py-20 md:py-24">
-      <SectionMark kicker="Two things we have not yet built" numeral="V" title="" />
-
-      <div class="mt-6 grid gap-6 md:grid-cols-2">
-        <article class="border border-rule p-7" style="background: var(--paper);">
-          <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 30; font-size: 1.18rem; line-height: 1.2; color: var(--ink);">No user-facing data export endpoint</h3>
-          <p class="mt-4 font-serif" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 0.98rem;">
-            A Chat user cannot download a structured export of their conversation history, compiled memory, or activity log. That data is accessible internally to administrators. A GDPR right-of-access request currently requires a manual admin operation.
-          </p>
-          <p class="mt-3 font-serif italic" style="color: var(--ink-mute); font-size: 0.94rem;">
-            This is an open gap. We have not yet built a self-serve export.
-          </p>
-        </article>
-
-        <article class="border border-rule p-7" style="background: var(--paper);">
-          <h3 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 30; font-size: 1.18rem; line-height: 1.2; color: var(--ink);">No user-initiated account deletion</h3>
-          <p class="mt-4 font-serif" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 0.98rem;">
-            Deleting your account and erasing the server-side data associated with it currently requires a manual admin operation. There is no self-serve deletion endpoint.
-          </p>
-          <p class="mt-3 font-serif" style="line-height: 1.6; font-variation-settings: 'opsz' 18; color: var(--ink); font-size: 0.96rem;">
-            Data that lives only on your machine — Cowork session transcripts, wiki, custom skills, friction log — can be deleted by you at any time by removing the relevant directories from your device.
-          </p>
-          <p class="mt-3 font-serif italic" style="color: var(--ink-mute); font-size: 0.94rem;">
-            If procurement requires confirmed self-serve deletion, the current answer is that it requires contacting us.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- §VI Enterprise -->
-  <section class="border-t border-rule" style="background: var(--paper-rim);">
-    <div class="container-page py-16 md:py-20">
-      <SectionMark kicker="Enterprise procurement" numeral="VI" title="Write in with specifics." />
-      <p class="max-w-3xl font-serif" style="font-size: 1.05rem; line-height: 1.65; font-variation-settings: 'opsz' 20; color: var(--ink);">
-        Questions about data handling, residency, or enterprise licensing:{' '}
-        <a href="mailto:info@hiqlcd.com" style="color: var(--shell);">info@hiqlcd.com</a>. A response with specifics, usually within two business days.
-      </p>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section class="border-t border-rule">
-    <div class="container-prose py-24 text-center">
-      <h2 class="font-display" style="font-variation-settings: 'SOFT' 40, 'opsz' 96; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; letter-spacing: -0.02em;">
-        The local agent stores nothing on our servers.
-      </h2>
-      <p class="mx-auto mt-8 max-w-xl font-serif italic" style="font-size: 1.05rem; line-height: 1.6; font-variation-settings: 'opsz' 20; color: var(--ink-mute);">
-        Start there.
-      </p>
-      <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <DownloadButtons locale="en" />
-        <a href="/chat" class="ticket-ghost">Open Cortex Chat</a>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a href="/guides/sessions-sharing" class="ticket">Review sharing options</a>
+        <a href="/guides/database-licensing" class="ticket-ghost">Check data permissions</a>
       </div>
     </div>
   </section>
